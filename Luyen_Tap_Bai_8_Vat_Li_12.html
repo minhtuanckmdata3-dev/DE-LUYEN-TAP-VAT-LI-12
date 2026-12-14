@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luyện tập Vật lí 10 – Bài 8: Mô hình động học phân tử chất khí</title>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-light: #eff6ff;
+    --success: #0e9f6e;
+    --success-bg: #def7ec;
+    --danger: #e02424;
+    --danger-bg: #fde8e8;
+    --gray-border: #d1d5db;
+    --text-main: #111827;
+    --text-sub: #4b5563;
+    --bg-page: #f3f4f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Times New Roman", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    margin: 0;
+    padding: 12px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 1.18rem;
+    color: var(--primary);
+    margin: 0 0 4px 0;
+    text-transform: uppercase;
+  }
+  header p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+  }
+  .score-bar {
+    position: sticky;
+    top: 6px;
+    z-index: 100;
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  }
+  .score-bar button {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.84rem;
+  }
+  .section-title {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 9px 12px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 22px 0 12px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 1rem;
+  }
+  .question-card {
+    border: 1px solid var(--gray-border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 16px;
+    background: #fff;
+  }
+  .q-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .q-header {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.02rem;
+  }
+  .retry-btn {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .retry-btn:hover {
+    background: #e5e7eb;
+  }
+  .q-text {
+    margin-bottom: 12px;
+    font-size: 0.98rem;
+  }
+  .inline-sign-img {
+    display: inline-block;
+    vertical-align: middle;
+    max-width: 100% !important;
+    max-height: 54px;
+    width: auto !important;
+    height: auto !important;
+    margin: 2px 6px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 2px;
+    background: #fff;
+  }
+  .q-img-wrap {
+    text-align: center;
+    margin: 10px 0;
+  }
+  .block-img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 4px;
+    background: #fff;
+  }
+  .mcq-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .mcq-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--gray-border);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    transition: all 0.15s;
+    max-width: 100%;
+    word-break: break-word;
+  }
+  .mcq-opt:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .mcq-opt.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #065f46;
+    font-weight: 600;
+  }
+  .mcq-opt.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #991b1b;
+  }
+  .opt-badge {
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .tf-row {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .tf-statement {
+    flex: 1 1 260px;
+    font-size: 0.95rem;
+  }
+  .tf-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .tf-btn {
+    padding: 6px 12px;
+    border: 1.5px solid var(--gray-border);
+    border-radius: 6px;
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 64px;
+  }
+  .tf-btn.selected-correct {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .tf-btn.selected-wrong {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+  .solution-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border-left: 4px solid var(--success);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.94rem;
+    overflow-x: auto;
+  }
+  .solution-box.show {
+    display: block;
+    animation: fadeIn 0.25s ease-in;
+  }
+  .status-tag {
+    display: inline-block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.86rem;
+  }
+  .status-tag.ok { background: var(--success-bg); color: #065f46; }
+  .status-tag.err { background: var(--danger-bg); color: #991b1b; }
+  mjx-container[jax="SVG"] {
+    max-width: 100% !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Luyện tập Vật lí 10 – Bài 8: Mô hình động học phân tử chất khí</h1>
+    <p>Chọn đáp án để xem ngay kết quả và lời giải chi tiết từng câu</p>
+  </header>
+
+  <div class="score-bar">
+    <span>Đã làm: <strong id="done-count">0/42</strong> câu | Đúng trọn vẹn: <strong id="correct-count">0</strong></span>
+    <button onclick="resetAll()">Làm lại toàn bộ</button>
+  </div>
+
+  <div class="section-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (36 câu)</div>
+
+    <div class="question-card" id="p1_q1-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 1.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q1')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Chuyển động nào sau đây <strong>không</strong> được coi là chuyển động Brown?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q1')"><span class="opt-badge">A.</span><span>Chuyển động của hạt phấn hoa trên mặt nước.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q1')"><span class="opt-badge">B.</span><span>Chuyển động của các hạt bụi lơ lửng trong không khí khi quan sát dưới ánh nắng mặt trời vào buổi sáng.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q1')"><span class="opt-badge">C.</span><span>Chuyển động của các hạt mực khi nhỏ các giọt mực vào nước.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q1')"><span class="opt-badge">D.</span><span>Chuyển động của các hạt bụi nhỏ trong ống khói của nhà máy xi măng đang vận hành.</span></button></div>
+      <div class="solution-box" id="p1_q1-sol">
+        <div id="p1_q1-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn D):</strong><br>Chuyển động Brown là chuyển động hỗn loạn, không ngừng của các hạt rất nhỏ lơ lửng trong chất lỏng hoặc chất khí; Nguyên nhân gây ra chuyển động này là do các phân tử chất lỏng hoặc khí chuyển động nhiệt không ngừng, va chạm không cân bằng vào các hạt nhỏ lơ lửng trong nó.<br>Các đáp án A, B, C đều là các ví dụ điển hình của chuyển động Brown<br>D, không phải là chuyển động Brown, các hạt bụi nhỏ chuyển động thành dòng do <strong>luồng khí thoát ra (dòng đối lưu mạnh</strong><strong> và quạt hút</strong><strong>)</strong>, lực đẩy của luồng khí đi lên mà không phải là chuyển động hỗn loạn.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q2-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 2.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q2')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Khi quan sát các hạt khói chuyển động lơ lửng trong không khí thì</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q2')"><span class="opt-badge">A.</span><span>chuyển động của các phân tử không khí được gọi là chuyển động Brown.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q2')"><span class="opt-badge">B.</span><span>chuyển động của các hạt khói được gọi là chuyển động Brown.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q2')"><span class="opt-badge">C.</span><span>chuyển động của cả các hạt khói và các phân tử không khí đều được gọi là chuyển động Brown.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q2')"><span class="opt-badge">D.</span><span>chuyển động chậm của các hạt khói được gọi là chuyển động Brown, chuyển động nhanh của chúng được gọi là chuyển động của phân tử.</span></button></div>
+      <div class="solution-box" id="p1_q2-sol">
+        <div id="p1_q2-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br>Chuyển động Brown là chuyển động của các hạt <strong>có kích thước đủ lớn để quan sát được dưới kính hiển vi</strong> (như hạt khói, hạt phấn hoa, hạt mực) khi chúng lơ lửng trong môi trường chất lỏng hoặc chất khí; <br>Bản thân các phân tử không khí là đối tượng quá nhỏ, không thể quan sát trực tiếp chuyển động của chúng, nên không gọi chuyển động của chúng là chuyển động Brown</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q3-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 3.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q3')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Phát biểu nào sau đây là <strong>sai </strong>khi nói về chất khí?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q3')"><span class="opt-badge">A.</span><span><strong> </strong>Lực tương tác giữa các nguyên tử, phân tử rất yếu.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q3')"><span class="opt-badge">B.</span><span><strong> </strong>Các phân tử khí ở rất gần nhau.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q3')"><span class="opt-badge">C.</span><span><strong> </strong>Chất khí không có hình dạng và thể tích riêng.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q3')"><span class="opt-badge">D.</span><span><strong> </strong>Chất khí luôn chiếm toàn bộ thể tích bình chứa và có thể nén được dễ dàng.</span></button></div>
+      <div class="solution-box" id="p1_q3-sol">
+        <div id="p1_q3-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br><strong>B. Sai</strong> - Đặc điểm của chất khí là các phân tử khí ở rất xa nhau (khoảng cách giữa các phân tử lớn hơn rất nhiều so với kích thước phân tử), không phải ở gần nhau.<br>Phân tích các đáp án khác:<br><strong>A. Đúng</strong> - Do khoảng cách giữa các phân tử khí rất lớn so với kích thước của chúng nên lực tương tác giữa các phân tử khí là rất yếu (thậm chí có thể bỏ qua trong mô hình khí lí tưởng).<br><strong>C. Đúng</strong> - Chất khí không có hình dạng và thể tích riêng, nó luôn lan tỏa ra toàn bộ không gian có sẵn<br><strong>D. Đúng</strong> - Chất khí dễ dàng bị nén lại vì giữa các phân tử khí có khoảng trống rất lớn, và chất khí luôn chiếm toàn bộ thể tích bình chứa.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q4-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 4.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q4')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Đặc điểm nào không phải là của phân tử chất khí?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q4')"><span class="opt-badge">A.</span><span>Chuyển động không ngừng.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q4')"><span class="opt-badge">B.</span><span>Có lúc chuyển động nhanh, có lúc chuyển động chậm.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q4')"><span class="opt-badge">C.</span><span>Chuyển động càng nhanh thì nhiệt độ của chất khí càng cao.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q4')"><span class="opt-badge">D.</span><span>Chuyển động nhanh dần đến khi các phân tử tụ lại một điểm.</span></button></div>
+      <div class="solution-box" id="p1_q4-sol">
+        <div id="p1_q4-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn D):</strong><br>D - Các phân tử khí chuyển động hỗn loạn và có xu hướng lan tỏa ra khắp không gian bình chứa để đạt trạng thái cân bằng. Không bao giờ có hiện tượng các phân tử &quot;tụ lại một điểm&quot;<br>Phân tích các đáp án khác:<br>A. Đúng - Các phân tử khí luôn chuyển động hỗn loạn không ngừng ở mọi nhiệt độ trên 0 K<br>B. Đúng - Do va chạm giữa các phân tử với nhau và với thành bình, vận tốc của mỗi phân tử khí thay đổi liên tục, có lúc nhanh, có lúc chậm<br>C. Đúng – Các phân tử khí chuyển động càng nhanh thì nhiệt độ của chất khí càng cao.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q5-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 5.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q5')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Hình biểu diễn đúng sự phân bố mật độ của phân tử khí trong một bình kín là<div class="q-img-wrap"><img class="block-img" src="data:image/png;base64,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" alt="Hình minh họa"></div></div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q5')"><span class="opt-badge">A.</span><span></strong>hình 2.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q5')"><span class="opt-badge">B.</span><span><strong><u>B</u></strong><strong>. </strong>hình 1.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q5')"><span class="opt-badge">C.</span><span></strong>hình 4.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q5')"><span class="opt-badge">D.</span><span></strong>hình 3.</span></button></div>
+      <div class="solution-box" id="p1_q5-sol">
+        <div id="p1_q5-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br><strong>Chọn hình 1</strong><br>Các phân tử khí luôn có xu hướng khuếch tán và lan tỏa ra khắp không gian bình chứa.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q6-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 6.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q6')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Khi dùng pit-tông nén khí trong một xi lanh kín thì</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q6')"><span class="opt-badge">A.</span><span></strong>kích thước mỗi phân tử khí giảm.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q6')"><span class="opt-badge">B.</span><span><strong><u>B</u></strong><strong>. </strong>khoảng cách giữa các phân tử khí giảm.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q6')"><span class="opt-badge">C.</span><span></strong>khối lượng mỗi phân tử giảm.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q6')"><span class="opt-badge">D.</span><span></strong>số phân tử khí giảm.</span></button></div>
+      <div class="solution-box" id="p1_q6-sol">
+        <div id="p1_q6-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br>- Khi dùng pit-tông nén, thể tích của chất khí giảm đi. Vì số lượng phân tử không đổi nhưng thể tích chứa giảm nên các phân tử xích lại gần nhau hơn, tức là khoảng cách trung bình giữa chúng giảm.<br>Phân tích các đáp án khác:<br>A, C - kích thước và khối lượng mỗi phân tử không thay đổi khi bị nén<br>D - Pit-tông kín nên số phân tử khí không thoát ra ngoài  không bị giảm đi</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q7-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 7.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q7')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Nội dung nào sau đây là đặc trưng của thuyết động học phân tử chất khí, đồng thời giải thích được tính dễ nén của chất khí?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q7')"><span class="opt-badge">A.</span><span>Các phân tử khí có lực hút mạnh nên dễ bị nén lại gần nhau.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q7')"><span class="opt-badge">B.</span><span>Các phân tử khí chuyển động hỗn loạn không ngừng và nằm sát nhau nên dễ nén.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q7')"><span class="opt-badge">C.</span><span>Giữa các phân tử khí là khoảng cách rất lớn so với kích thước phân tử, nên có thể nén chúng lại gần nhau hơn.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q7')"><span class="opt-badge">D.</span><span>Khối lượng riêng của chất khí nhỏ nên dễ bị ép lại.</span></button></div>
+      <div class="solution-box" id="p1_q7-sol">
+        <div id="p1_q7-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn C):</strong><br>Nội dung của thuyết động học phân tử chất khí:<br>- Chất khí gồm tập hợp rất nhiều các phân tử có kích thước rất nhỏ so với khoảng cách trung bình giữa chúng.<br>- Các phân tử khí luôn chuyển động hỗn loạn, không ngừng. Nhiệt độ càng cao, các phân tử khí chuyển động càng nhanh.<br>- Trong quá trình chuyển động, các phân tử khí va chạm với thành bình chứa, gây ra áp suất lên thành bình.<br><strong>C </strong><strong>- </strong><strong>Đúng:</strong> Do khoảng cách giữa các phân tử khí rất lớn so với kích thước của chính chúng, nên giữa các phân tử có nhiều khoảng trống, khi có áp suất, các phân tử dễ dàng bị đẩy xích lại gần nhau hơn, dẫn đến thể tích khí giảm đáng kể. Đây chính là bản chất của tính dễ nén.<br><strong>A </strong><strong>- </strong><strong>Sai:</strong> Lực tương tác giữa các phân tử khí rất yếu, không phải lực hút mạnh.<br><strong>B </strong><strong>- </strong><strong>Sai:</strong> Đặc điểm của chất khí là các phân tử nằm rất xa nhau, không phải nằm sát nhau.<br><strong>D </strong><strong>- </strong><strong>Sai:</strong> Khối lượng riêng nhỏ chỉ là hệ quả do các phân tử nằm cách xa nhau, chứ không phải là nguyên nhân giải thích cho tính dễ nén</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q8-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 8.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q8')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Nguyên nhân cơ bản gây ra áp suất chất khí là do</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q8')"><span class="opt-badge">A.</span><span><strong> </strong>chất khí thường có khối lượng riêng nhỏ.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q8')"><span class="opt-badge">B.</span><span><strong> </strong>chất khí thường có thể tích lớn.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q8')"><span class="opt-badge">C.</span><span><strong><u> </u></strong>trong khi chuyển động, các phân tử khí va chạm với nhau và va chạm vào thành bình.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q8')"><span class="opt-badge">D.</span><span><strong> </strong>chất khí thường được đựng trong bình kín.</span></button></div>
+      <div class="solution-box" id="p1_q8-sol">
+        <div id="p1_q8-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn C):</strong><br>- Áp suất chất khí được tạo ra do các phân tử khí chuyển động nhiệt hỗn loạn không ngừng. Trong quá trình đó, các phân tử khí va chạm vào thành bình chứa. Mỗi va chạm tuy có lực rất nhỏ, nhưng với số lượng va chạm khổng lồ trong một giây trên một đơn vị diện tích, chúng tạo nên một lực tác dụng liên tục và đều đặn lên thành bình. Lực này chính là nguyên nhân gây ra áp suất.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q9-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 9.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q9')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Xét một khối khí chứa trong bình kín. Khi nhiệt độ tăng, áp suất khối khí trong bình tăng lên là do</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q9')"><span class="opt-badge">A.</span><span>số lượng phân tử tăng nên số va chạm vào thành bình tăng lên, làm áp suất tăng.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q9')"><span class="opt-badge">B.</span><span>các phân tử khí chuyển động nhanh hơn, va chạm vào thành bình mạnh hơn, làm áp suất tăng.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q9')"><span class="opt-badge">C.</span><span>khối lượng phân tử khí tăng nên va chạm với thành bình mạnh hơn, làm áp suất tăng.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q9')"><span class="opt-badge">D.</span><span>các phân tử khí chuyển động chậm hơn, va chạm vào thành bình yếu hơn, làm áp suất tăng.</span></button></div>
+      <div class="solution-box" id="p1_q9-sol">
+        <div id="p1_q9-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br>Khi nhiệt độ trong bình tăng, tốc độ chuyển động nhiệt của các phân tử khí tăng, động lượng tăng nhanh, các phân tử khí va chạm với thành bình với tần suất nhiều hơn và mỗi cú va chạm đều có lực tác động mạnh hơn. Kết quả là tổng lực tác dụng lên một đơn vị diện tích thành bình tăng lên, dẫn đến áp suất của chất khí tăng.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q10-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 10.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q10')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Áp suất của khí lên thành bình là</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q10')"><span class="opt-badge">A.</span><span><strong> </strong>lực tác dụng lên một đơn vị diện tích thành bình.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q10')"><span class="opt-badge">B.</span><span><strong><u> </u></strong>lực tác dụng vuông góc lên một đơn vị diện tích thành bình.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q10')"><span class="opt-badge">C.</span><span><strong> </strong>lực tác dụng lên thành bình.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q10')"><span class="opt-badge">D.</span><span><strong> </strong>lực tác dụng vuông góc lên toàn bộ diện tích thành bình.</span></button></div>
+      <div class="solution-box" id="p1_q10-sol">
+        <div id="p1_q10-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br>Theo định nghĩa, áp suất (p) được xác định bằng độ lớn của áp lực (F) tác dụng vuông góc lên một đơn vị diện tích (S) bị ép: p = F / S.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q11-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 11.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q11')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Áp suất của chất khí tác dụng lên thành bình chứa không phụ thuộc vào</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q11')"><span class="opt-badge">A.</span><span></strong>mật độ phân tử.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q11')"><span class="opt-badge">B.</span><span></strong>thể tích bình chứa.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q11')"><span class="opt-badge">C.</span><span><strong><u>C</u></strong><strong>. </strong>vị trí của phân tử.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q11')"><span class="opt-badge">D.</span><span></strong>nhiệt độ của khí.</span></button></div>
+      <div class="solution-box" id="p1_q11-sol">
+        <div id="p1_q11-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn C):</strong><br>Áp suất được tạo thành từ lực các phân tử chất khí tác động lên thành bình. Lực này sẽ<br><strong>- Không phụ thuộc</strong> vào vị trí của phân tử. Phân tử của chất khí luôn chuyển động hỗn loạn không nói lên được khả năng va chạm vào thành bình mạnh hay yếu.<br>Phân tích các đáp án khác:<br>- Phụ thuộc vào mật độ phân tử, mật độ lớn thì va chạm càng nhiều.<br>- Phụ thuộc vào thể tích bình chứa, thể tích càng lớn thì mật độ phân tử càng nhỏ.<br>- Phụ thuộc vào nhiệt độ của chất khí. Nhiệt độ càng cao va chạm càng mạnh và nhiều.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q12-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 12.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q12')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Điền cụm từ thích hợp vào chỗ trống:</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q12')"><span class="opt-badge">A.</span><span>khối lượng</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q12')"><span class="opt-badge">B.</span><span>áp suất</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q12')"><span class="opt-badge">C.</span><span>thể tích</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q12')"><span class="opt-badge">D.</span><span>nhiệt độ</span></button></div>
+      <div class="solution-box" id="p1_q12-sol">
+        <div id="p1_q12-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn C):</strong><br>Do các phân tử chất khí chuyển động hỗn độn không ngừng nên một lượng khí bất kì sẽ luôn chiếm toàn bộ <strong>thể tích</strong> của bình kín.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q13-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 13.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q13')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Điền các cụm từ thích hợp vào các chỗ trống. </div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q13')"><span class="opt-badge">A.</span><span><strong><u>A</u></strong>. (1) mọi hướng; (2) mọi hướng.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q13')"><span class="opt-badge">B.</span><span>(1) hướng pháp tuyến; (2) hướng pháp tuyến.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q13')"><span class="opt-badge">C.</span><span>(1) hướng có nhiều phân tử va chạm; (2) hướng pháp tuyến.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q13')"><span class="opt-badge">D.</span><span>(1) hướng ưu tiên; (2) hướng có nhiều phân tử va chạm.</span></button></div>
+      <div class="solution-box" id="p1_q13-sol">
+        <div id="p1_q13-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn A):</strong><br>Các phân tử khí chuyển động hỗn loạn và va chạm vào thành bình theo mọi hướng nên gây áp suất lên thành bình theo mọi hướng<br>Do các phân tử khí chuyển động hỗn loạn không ngừng theo mọi hướng (không có hướng nào ưu tiên), nên số lượng phân tử va chạm vào thành bình ở bất kỳ vị trí nào cũng tương đương nhau và theo mọi hướng</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q14-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 14.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q14')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Hai chất khí <strong>có thể </strong>trộn lẫn vào nhau tạo nên một hỗn hợp khí đồng đều là vì</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q14')"><span class="opt-badge">A.</span><span></strong>(1) và (2).</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q14')"><span class="opt-badge">B.</span><span></strong>(2) và (3).</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q14')"><span class="opt-badge">C.</span><span></strong>(3) và (1).</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q14')"><span class="opt-badge">D.</span><span><strong><u>D</u></strong><strong>. </strong>cả (1), (2) và (3).</span></button></div>
+      <div class="solution-box" id="p1_q14-sol">
+        <div id="p1_q14-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn D):</strong><br>(1) Đúng: Chuyển động nhiệt giúp các phân tử phát tán đều.<br>(2) Đúng: Việc không xảy ra phản ứng hóa học giúp hỗn hợp giữ được tính chất của từng loại khí ban đầu, đảm bảo tính đồng đều về mặt hóa học/vật lý cho hỗn hợp.<br>(3) Đúng: Khoảng trống lớn giúp các phân tử khí dễ dàng xen kẽ vào nhau.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q15-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 15.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q15')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Khí lí tưởng là môi trường vật chất, trong đó các phân tử khí được xem như</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q15')"><span class="opt-badge">A.</span><span></strong>những đối tượng không tương tác nhau và có thể tích bằng không.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q15')"><span class="opt-badge">B.</span><span></strong>chất điểm không có khối lượng.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q15')"><span class="opt-badge">C.</span><span></strong>chất điểm có khối lượng hút lẫn nhau và có thể tích khác không.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q15')"><span class="opt-badge">D.</span><span><strong> </strong>chất điểm và chỉ tương tác với nhau khi va chạm.</span></button></div>
+      <div class="solution-box" id="p1_q15-sol">
+        <div id="p1_q15-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn D):</strong><br>Khí lí tưởng là chất khí gồm các phân tử có thể bỏ qua kích thước của chúng (được coi như là chất điểm), chỉ tương tác khi va chạm. Va chạm của các phân tử khí lí tưởng với nhau và với thành bình là va chạm hoàn toàn đàn hồi.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q16-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 16.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q16')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Đối với khí lí tưởng, có thể bỏ qua đại lượng nào sau đây?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q16')"><span class="opt-badge">A.</span><span>Khối lượng của phân tử.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q16')"><span class="opt-badge">B.</span><span>Tốc độ chuyển động của phân tử,</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q16')"><span class="opt-badge">C.</span><span><strong><u>C</u></strong>. Kích thước của phân tử.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q16')"><span class="opt-badge">D.</span><span>Cả ba đại lượng trên.</span></button></div>
+      <div class="solution-box" id="p1_q16-sol">
+        <div id="p1_q16-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn C):</strong><br><strong>- </strong><strong>Kích thước phân tử :</strong> có thể bỏ qua (xem là chất điểm). Điều này hợp lý vì trong chất khí, khoảng cách trung bình giữa các phân tử rất lớn so với kích thước thật của chính nó.<br>- <strong>Khối lượng phân tử:</strong> không thể bỏ qua. Khối lượng là thuộc tính không thể tách rời của phân tử, nó quyết định động năng của phân tử khi chuyển động (W = (1/2)mv2), từ đó tạo nên áp suất lên thành bình.<br>- <strong>Tốc độ chuyển động của phân tử:</strong> không thể bỏ qua. Chính sự chuyển động với các tốc độ khác nhau của các phân tử là nguyên nhân gây ra nhiệt độ và áp suất của khối khí.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q17-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 17.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q17')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Câu nào <strong>không phù hợp </strong>với khí lí tưởng?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q17')"><span class="opt-badge">A.</span><span><strong> </strong>Thể tích các phân tử có thể bỏ qua.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q17')"><span class="opt-badge">B.</span><span><strong> </strong>Các phân tử chỉ tương tác với nhau khi va chạm.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q17')"><span class="opt-badge">C.</span><span><strong> </strong>Các phân tử khí chuyển động càng nhanh khi nhiệt độ càng cao.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q17')"><span class="opt-badge">D.</span><span><strong><u> </u></strong>Khối lượng của các phân tử khí có thể bỏ qua.</span></button></div>
+      <div class="solution-box" id="p1_q17-sol">
+        <div id="p1_q17-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn D):</strong><br><strong>Khối lượng của phân tử khí</strong> không bao giờ được bỏ qua. Chính khối lượng của phân tử (m) cùng với vận tốc (v) tạo ra động năng (W = (1/2)mv2) và xung lượng, từ đó tạo ra áp suất khí. Nếu bỏ qua khối lượng, các phân tử khí sẽ không có năng lượng và không thể tạo áp suất lên thành bình.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q18-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 18.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q18')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Các phân tử khí lí tưởng có các tính chất nào sau đây<strong>?</strong></div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q18')"><span class="opt-badge">A.</span><span></strong>Như chất điểm, chuyển động không ngừng, tương tác hút hoặc đẩy với nhau.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q18')"><span class="opt-badge">B.</span><span><strong> </strong>Như chất điểm, và chuyển động không ngừng.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q18')"><span class="opt-badge">C.</span><span></strong>Như chất điểm, tương tác hút hoặc đẩy với nhau.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q18')"><span class="opt-badge">D.</span><span><strong>D</strong><strong>. </strong>Chuyển động không ngừng, tương tác hút hoặc đẩy với nhau.</span></button></div>
+      <div class="solution-box" id="p1_q18-sol">
+        <div id="p1_q18-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br>Theo các giả thuyết của mô hình khí lí tưởng:<br><strong>- </strong><strong>Các phân tử khí được xem như chất điểm:</strong> Vì khoảng cách trung bình giữa các phân tử rất lớn so với kích thước thật của chúng, nên ta bỏ qua kích thước của phân tử (coi chúng là các hạt điểm).<br><strong>- </strong><strong>Các phân tử khí chuyển động không ngừng:</strong> Các phân tử luôn chuyển động hỗn loạn, nhiệt độ của khí càng cao thì tốc độ chuyển động càng lớn.<br><strong>- </strong><strong>Không tương tác:</strong> Trong mô hình khí lí tưởng, các phân tử khí không có lực tương tác (hút hoặc đẩy) với nhau khi chúng ở xa nhau. Chúng chỉ tương tác với nhau khi va chạm (va chạm đàn hồi).</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q19-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 19.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q19')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Câu nào sau đây nói về khí lí tưởng là <strong>không đúng</strong>?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q19')"><span class="opt-badge">A.</span><span></strong>Khí lí tưởng là khí mà thể tích của các phân tử có thể bỏ qua.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q19')"><span class="opt-badge">B.</span><span><strong><u>B</u></strong><strong>. </strong>Khí lí tưởng là khí mà khối lượng của các phân tử có thể bỏ qua.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q19')"><span class="opt-badge">C.</span><span></strong>Khí lí tưởng là khí mà các phân tử chỉ tương tác khi va chạm.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q19')"><span class="opt-badge">D.</span><span></strong>Khí lí tưởng là khí có thể gây áp suất lên thành bình chứa.</span></button></div>
+      <div class="solution-box" id="p1_q19-sol">
+        <div id="p1_q19-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br>- <strong>Khối lượng phân tử:</strong> không thể bỏ qua. Khối lượng là thuộc tính không thể tách rời của phân tử, nó quyết định động năng của phân tử khi chuyển động (W = (1/2)mv2), từ đó tạo nên áp suất lên thành bình.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q20-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 20.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q20')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Tính chất nào sau đây không phải của phân tử khí lí tưởng?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q20')"><span class="opt-badge">A.</span><span>Chuyển động hỗn loạn không ngừng.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q20')"><span class="opt-badge">B.</span><span>Quỹ đạo chuyển động gồm những đoạn thẳng.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q20')"><span class="opt-badge">C.</span><span><strong><u>C</u></strong>. Khi va chạm với nhau thì động năng không được bảo toàn.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q20')"><span class="opt-badge">D.</span><span>Được coi là các chất điểm.</span></button></div>
+      <div class="solution-box" id="p1_q20-sol">
+        <div id="p1_q20-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn C):</strong><br>Các tính chất của phân tử khí lí tưởng:<br>- Các phân tử khí chuyển động hỗn loạn không ngừng; chuyển động này càng nhanh thì nhiệt độ chất khí càng cao.<br>- Khi chuyển động hỗn loạn các phân tử khí va chạm vào thành bình tác dụng lực, gây áp suất lên thành bình.<br>- Các phân tử khí ở xa nhau, khoảng cách giữa chúng rất lớn so với kích thước mỗi phân tử nên có thể bỏ qua kích thước của chúng. Nên coi là chất điểm.<br>- Khi chưa va chạm, lực tương tác giữa các phân tử khí rất yếu, nên có thể bỏ qua.<br>- Giữa hai va chạm liên tiếp, phân tử khí lí tưởng chuyển động thẳng đều.<br>- Khi va chạm vào thành bình chứa, phân tử khí truyền động lượng cho thành bình và bị bật ngược trở lại.<br>- Va chạm của các phân tử khí với nhau và với thành bình là va chạm hoàn toàn đàn hồi, trong va chạm đàn hồi, <strong>động năng của các phân tử được bảo toàn</strong> (tổng động năng của hệ trước và sau va chạm không đổi).</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q21-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 21.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q21')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Phân tử khí lí tưởng có</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q21')"><span class="opt-badge">A.</span><span>động năng bằng 0.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q21')"><span class="opt-badge">B.</span><span><strong><u>B</u></strong>. thế năng bằng 0.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q21')"><span class="opt-badge">C.</span><span>động lượng bằng 0.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q21')"><span class="opt-badge">D.</span><span>khối lượng bằng 0.</span></button></div>
+      <div class="solution-box" id="p1_q21-sol">
+        <div id="p1_q21-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br>Các phân tử khí lí tưởng được giả thiết là không có lực tương tác (hút hoặc đẩy) khi chúng không va chạm, nên thế năng tương tác giữa các phân tử bằng 0. Tổng năng lượng của khí lí tưởng chỉ bao gồm động năng chuyển động nhiệt của các phân tử.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q22-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 22.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q22')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Các phân tử khí ở áp suất thấp và nhiệt độ tiêu chuẩn có các tính chất là</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q22')"><span class="opt-badge">A.</span><span><strong> </strong>chuyển động không ngừng và coi như chất điểm.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q22')"><span class="opt-badge">B.</span><span><strong> </strong>coi như chất điểm và tương tác hút hoặc đẩy với nhau.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q22')"><span class="opt-badge">C.</span><span><strong> </strong>chuyển động không ngừng và tương tác hút hoặc đẩy với nhau.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q22')"><span class="opt-badge">D.</span><span><strong> </strong>Chuyển động không ngừng, coi như chất điểm, và tương tác hút hoặc đẩy với nhau.</span></button></div>
+      <div class="solution-box" id="p1_q22-sol">
+        <div id="p1_q22-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn A):</strong><br>Vì ở áp suất thấp, ta có thể coi khí thực gần đúng là khí lý tưởng, và trong mô hình khí lí tưởng, các phân tử khí không có lực tương tác (hút hoặc đẩy) với nhau. Chúng chỉ tương tác với nhau khi va chạm<br>Các đáp án B, C, D đều có nội dung “tương tác hút hoặc đẩy” nên sai</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q23-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 23.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q23')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Tính chất nào sau đây không phải của chất ở thể khí?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q23')"><span class="opt-badge">A.</span><span>Khối lượng riêng rất nhỏ so với khi ở thể lỏng và rắn</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q23')"><span class="opt-badge">B.</span><span>Hình dạng thay đổi theo bình chứa</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q23')"><span class="opt-badge">C.</span><span>Gây áp suất lên thành bình chứa theo mọi hướng</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q23')"><span class="opt-badge">D.</span><span>Các phân tử chuyển động hỗn loạn không ngừng và luôn tương tác với nhau</span></button></div>
+      <div class="solution-box" id="p1_q23-sol">
+        <div id="p1_q23-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn D):</strong><br>D - Mặc dù các phân tử khí chuyển động hỗn loạn không ngừng, nhưng trong mô hình <strong>khí lí tưởng</strong> (thường dùng trong chương trình phổ thông), chúng ta coi lực tương tác giữa các phân tử là <strong>không đáng kể</strong> (hoặc rất yếu) khi chúng không va chạm<br>Phân tích các đáp án khác:<br>A. Đúng - Do khoảng cách giữa các phân tử khí rất lớn, nên số lượng phân tử trên một đơn vị thể tích ít, dẫn đến khối lượng riêng của chất khí rất nhỏ so với thể lỏng và rắn.<br>B. Đúng - Chất khí không có hình dạng xác định, nó lan tỏa và chiếm lấy hình dạng của bình chứa.<br>C. Đúng - Các phân tử khí chuyển động hỗn loạn và va chạm vào thành bình, tạo ra áp suất lên thành bình theo mọi hướng.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q24-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 24.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q24')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Trong điều kiện chuẩn về nhiệt độ và áp suất thì</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q24')"><span class="opt-badge">A.</span><span><strong> </strong>số phân tử trong một đơn vị thể tích của các chất khí khác nhau là như nhau.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q24')"><span class="opt-badge">B.</span><span><strong> </strong>các phân tử của các chất khí khác nhau chuyển động với vận tốc như nhau.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q24')"><span class="opt-badge">C.</span><span><strong> </strong>khoảng cách giữa các phân tử rất nhỏ so với kích thước của các phân tử.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q24')"><span class="opt-badge">D.</span><span><strong> </strong>các phân tử khí khác nhau va chạm vào thành bình tác dụng vào thành bình những lực bằng nhau.</span></button></div>
+      <div class="solution-box" id="p1_q24-sol">
+        <div id="p1_q24-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn A):</strong><br>Ở cùng nhiệt độ và áp suất, các thể tích bằng nhau của các chất khí khác nhau đều chứa cùng một số lượng phân tử khí. Do đó, số phân tử trong một đơn vị thể tích (mật độ phân tử) của các chất khí khác nhau là như nhau.<br>Phân tích các đáp án khác:<br><strong>B (Sai):</strong> Vận tốc chuyển động nhiệt của phân tử phụ thuộc vào khối lượng của phân tử đó (v tỉ lệ nghịch với căn bậc hai của khối lượng phân tử). Các khí khác nhau có khối lượng phân tử khác nhau nên vận tốc chuyển động nhiệt trung bình của chúng cũng khác nhau.<br><strong>C (Sai):</strong> Đặc điểm của chất khí là khoảng cách giữa các phân tử rất lớn so với kích thước của chính các phân tử đó <br><strong>D (Sai):</strong> Lực tác dụng lên thành bình phụ thuộc vào khối lượng và vận tốc của từng phân tử khí cụ thể. Vì các chất khí khác nhau có khối lượng phân tử khác nhau, nên lực tác dụng trung bình của chúng lên thành bình không nhất thiết phải bằng nhau.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q25-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 25.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q25')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Thông tin nào sau đây là <strong>không đúng </strong>khi nói về khối lượng mol và thể tích mol của một chất?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q25')"><span class="opt-badge">A.</span><span><strong> </strong>Khối lượng mol của một chất được đo bằng khối lượng của một mol chất ấy.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q25')"><span class="opt-badge">B.</span><span><strong> </strong>Thể tích mol của một chất được đo bằng thể tích của một mol chất ấy.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q25')"><span class="opt-badge">C.</span><span><strong> </strong>Ở điều kiện tiêu chuẩn ( 00C và 1atm ) thể tích mol của mọi chất khí đều bằng 22,4 lit.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q25')"><span class="opt-badge">D.</span><span><strong> </strong>Ở điều kiện tiêu chuẩn (00C và 1atm) thể tích mol của các chất khí khác nhau thì khác nhau.</span></button></div>
+      <div class="solution-box" id="p1_q25-sol">
+        <div id="p1_q25-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn D):</strong><br><strong>A </strong><strong>- </strong><strong>Đúng:</strong> Đây là định nghĩa cơ bản của khối lượng mol (g/mol).<br><strong>B </strong><strong>- </strong><strong>Đúng:</strong> Đây là định nghĩa cơ bản của thể tích mol (lít/mol).<br><strong>C </strong><strong>- </strong><strong>Đúng:</strong> Theo định luật Avogadro, ở cùng nhiệt độ và áp suất, các thể tích bằng nhau của mọi chất khí đều chứa cùng một số lượng phân tử. Do đó, 1 mol của mọi chất khí ở cùng điều kiện chuẩn (0 độ C, 1 atm) đều chiếm thể tích bằng nhau là 22,4 lít.<br><strong>D </strong><strong>-</strong><strong>Sai:</strong> trái với phát biểu C, ở cùng điều kiện nhiệt độ và áp suất, thể tích mol của các chất khí là <strong>như nhau</strong> (đều bằng 22,4 lít/mol ở điều kiện tiêu chuẩn), không phụ thuộc vào bản chất của khí đó.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q26-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 26.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q26')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Số Avogadro (NA) có giá trị khác với</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q26')"><span class="opt-badge">A.</span><span></span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q26')"><span class="opt-badge">B.</span><span></span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q26')"><span class="opt-badge">C.</span><span></span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q26')"><span class="opt-badge">D.</span><span></span></button></div>
+      <div class="solution-box" id="p1_q26-sol">
+        <div id="p1_q26-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br>Số Avogadro (NA = 6,02.1023) là số hạt (nguyên tử hoặc phân tử) có trong 1 mol chất. Ta tính số mol (n) của các chất để xem trường hợp nào không bằng 1 mol:<br>Chỉ có đáp án B có số mol n = 16 / 32 = 0,5 mol<br>Nên số phân tử chứa trong 16g khí oxy là: N = n.NA = 0,5NA</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q27-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 27.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q27')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Tính số phân tử nước có trong 1g nước cất. Biết khối lượng mol của phân tử nước là 18 g/mol.</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q27')"><span class="opt-badge">A.</span><span>3,34.1022</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q27')"><span class="opt-badge">B.</span><span>6,02.1022</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q27')"><span class="opt-badge">C.</span><span>1,08.1023</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q27')"><span class="opt-badge">D.</span><span>1,20.1022</span></button></div>
+      <div class="solution-box" id="p1_q27-sol">
+        <div id="p1_q27-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn A):</strong><br>Áp dụng công thức:<br> phân tử.<br>Số mol nước: $n = \dfrac{m}{M} = \dfrac{1}{18}\text{ mol}$.<br>Số phân tử nước: $N = n\cdot N_A = \dfrac{1}{18}\times 6,02\cdot 10^{23} \approx 3,34\cdot 10^{22}$ phân tử.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q28-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 28.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q28')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Một bình kín chứa 3,01.1023 phân tử khí hiđrô. Khối lượng khí hiđrô trong bình là bao nhiêu gam?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q28')"><span class="opt-badge">A.</span><span>0,25 g</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q28')"><span class="opt-badge">B.</span><span>0,50 g</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q28')"><span class="opt-badge">C.</span><span>1,00 g</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q28')"><span class="opt-badge">D.</span><span>2,00 g</span></button></div>
+      <div class="solution-box" id="p1_q28-sol">
+        <div id="p1_q28-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn C):</strong><br>Ta có số mol  (mol)<br>Khối lượng khí Hidro: <br>Số mol khí $\text{H}_2$: $n = \dfrac{N}{N_A} = \dfrac{3,01\cdot 10^{23}}{6,02\cdot 10^{23}} = 0,5\text{ mol}$.<br>Khối lượng mol của $\text{H}_2$ là $M = 2\text{ g/mol} \Rightarrow m = n\cdot M = 0,5\times 2 = 1,00\text{ g}$.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q29-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 29.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q29')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Một bình kín chứa khí heli gồm 3,01.1023 nguyên tử He, ở điều kiện 0°C và áp suất 1 atm. Thể tích của bình là bao nhiêu lít?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q29')"><span class="opt-badge">A.</span><span>11,2 lít</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q29')"><span class="opt-badge">B.</span><span>5,6 lít</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q29')"><span class="opt-badge">C.</span><span>22,4 lít</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q29')"><span class="opt-badge">D.</span><span>44,8 lít</span></button></div>
+      <div class="solution-box" id="p1_q29-sol">
+        <div id="p1_q29-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn A):</strong><br>Ta có số mol  (mol)<br>1 mol khí ở đktc (0°C và áp suất 1 atm) có thể tích 22,4 lít<br>Thể tích bình đựng khí heli là <br>Số mol khí $\text{He}$: $n = \dfrac{N}{N_A} = \dfrac{3,01\cdot 10^{23}}{6,02\cdot 10^{23}} = 0,5\text{ mol}$.<br>Thể tích ở điều kiện tiêu chuẩn ($0^\circ\text{C}$, $1\text{ atm}$): $V = 0,5\times 22,4 = 11,2\text{ lít}$.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q30-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 30.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q30')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Một bình kín có thể tích V = 40 lít chứa khí Nitrogen (N2). Biết trong bình có 1,204.1024 phân tử khí N2. Biết khối lượng mol của N2 là M = 28 g/mol, số Avogadro NA = 6,02.1023 mol-1. Hãy tính:</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q30')"><span class="opt-badge">A.</span><span>a) 2 mol; b) 56 g; c) 1,4 kg/m3</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q30')"><span class="opt-badge">B.</span><span>a) 2 mol; b) 56 g; c) 1,2 kg/m3</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q30')"><span class="opt-badge">C.</span><span>a) 4 mol; b) 112 g; c) 2,8 kg/m3</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q30')"><span class="opt-badge">D.</span><span>a) 2 mol; b) 28 g; c) 0,7 kg/m3</span></button></div>
+      <div class="solution-box" id="p1_q30-sol">
+        <div id="p1_q30-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn A):</strong><br>a) số mol khí  (mol)<br>b) Khối lượng khí: <br>c) Khối lượng riêng của khí trong bình<br>a) Số mol khí $\text{N}_2$: $n = \dfrac{N}{N_A} = \dfrac{1,204\cdot 10^{24}}{6,02\cdot 10^{23}} = 2\text{ mol}$.<br>b) Khối lượng khí $\text{N}_2$: $m = n\cdot M = 2\times 28 = 56\text{ g} = 0,056\text{ kg}$.<br>c) Thể tích $V = 40\text{ lít} = 0,04\text{ m}^3 \Rightarrow$ Khối lượng riêng: $\rho = \dfrac{m}{V} = \dfrac{0,056}{0,04} = 1,4\text{ kg/m}^3$.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q31-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 31.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q31')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Tính số phân tử oxygen có trong 2 g không khí. Biết khối lượng mol của phân tử không khí và oxygen lần lượt là 29 g/mol và 32 g/mol, tỉ lệ khối lượng của oxygen trong không khí là 21%.</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q31')"><span class="opt-badge">A.</span><span><strong>A</strong>. 3,94.1021.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q31')"><span class="opt-badge">B.</span><span><strong>B</strong>. 3,95.1021.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q31')"><span class="opt-badge">C.</span><span><strong>C</strong>. 5,02.1021.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q31')"><span class="opt-badge">D.</span><span><strong><u>D</u></strong>. 7,90.1021.</span></button></div>
+      <div class="solution-box" id="p1_q31-sol">
+        <div id="p1_q31-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn D):</strong><br>Khối lượng oxygen có trong 2g không khí là: 2.21% = 0,42g. <br>Số phân tử oxygen: <br> phân tử.<br>Khối lượng $\text{O}_2$ trong $2\text{ g}$ không khí: $m_{\text{O}_2} = 2\times 21\% = 0,42\text{ g}$.<br>Số mol $\text{O}_2$: $n = \dfrac{0,42}{32}\text{ mol} \Rightarrow$ Số phân tử $\text{O}_2$: $N = n\cdot N_A = \dfrac{0,42}{32}\times 6,02\cdot 10^{23} \approx 7,90\cdot 10^{21}$ phân tử.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q32-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 32.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q32')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Bốn bình có dung tích giống nhau đựng các chất khí khác nhau ở cùng nhiệt độ bình nào chịu áp suất khí lớn nhất?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q32')"><span class="opt-badge">A.</span><span><strong><u>A</u></strong><strong>.</strong> Bình chứa 4 g khí hydrôgen.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q32')"><span class="opt-badge">B.</span><span><strong>B</strong>. Bình chứa 22 g khí carbon dioxide.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q32')"><span class="opt-badge">C.</span><span><strong>C</strong>. Bình chứa 7 g khí nitrogen.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q32')"><span class="opt-badge">D.</span><span><strong>D</strong>. Bình chứa 4 g khí oxygen.</span></button></div>
+      <div class="solution-box" id="p1_q32-sol">
+        <div id="p1_q32-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn A):</strong><br>Do 3 bình có cùng thể tích và nhiệt độ, bình nào có nhiều phân tử khí hơn – số mol lớn hơn - sẽ có áp suất lớn hơn<br>Bình A: Số mol khí <br>Bình B: Số mol khí <br>Bình C: Số mol khí <br>Bình D: Số mol khí <br>Như vậy bình A chịu áp suất khí lớn nhất.<br>Bình A ($4\text{ g H}_2$, $M=2$): $n_A = \dfrac{4}{2} = 2\text{ mol}$.<br>Bình B ($22\text{ g CO}_2$, $M=44$): $n_B = \dfrac{22}{44} = 0,5\text{ mol}$.<br>Bình C ($7\text{ g N}_2$, $M=28$): $n_C = \dfrac{7}{28} = 0,25\text{ mol}$.<br>Bình D ($4\text{ g O}_2$, $M=32$): $n_D = \dfrac{4}{32} = 0,125\text{ mol}$.<br>Số mol lớn nhất thuộc về bình A ($2\text{ mol}$) nên áp suất lớn nhất.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q33-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 33.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q33')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Khi lái xe dưới trời nắng nóng, nhiệt độ ngoài trời tăng cao làm cho nhiệt độ khối khí bên trong lốp xe cũng tăng theo. Điều này ảnh hưởng như thế nào đến áp suất khí trong lốp xe và cần lưu ý gì khi di chuyển?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q33')"><span class="opt-badge">A.</span><span>Áp suất khí trong lốp xe giảm, nên cần bơm thêm khí vào lốp trước khi di chuyển.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q33')"><span class="opt-badge">B.</span><span>Áp suất khí trong lốp xe không thay đổi vì khối lượng khí bên trong lốp không đồi.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q33')"><span class="opt-badge">C.</span><span>Áp suất khí trong lốp xe tăng, nên kiểm tra và điều chỉnh áp suất của lốp để tránh bơm quá căng khi trời nóng.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q33')"><span class="opt-badge">D.</span><span>Áp suất khí trong lốp xe tăng, điều này có lợi cho việc di chuyển vì giảm ma sát.</span></button></div>
+      <div class="solution-box" id="p1_q33-sol">
+        <div id="p1_q33-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn C):</strong><br>Khi nhiệt độ tăng, các phân tử khí bên trong lốp xe chuyển động nhanh hơn và va chạm mạnh hơn vào thành lốp, làm tăng áp suất. Do đó người lái xe cần chú ý tránh tình trạng bơm quá căng, ảnh hưởng đến tuổi thọ của lốp và an toàn khi lái xe. Kiểm tra và điều chỉnh áp suất lốp phù hợp với điều kiện nhiệt độ để đảm bảo an toàn và hiệu quả khi di chuyển.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q34-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 34.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q34')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Khi ấn pit-tông bơm xe đạp, hiện tượng xảy ra với khí trong bơm là: </div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q34')"><span class="opt-badge">A.</span><span><strong> </strong>Thể tích bình chứa khí giảm và áp suất khí trong bình tăng.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q34')"><span class="opt-badge">B.</span><span></strong>Thể tích bình chứa khí giảm và áp suất khí trong bình giảm.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q34')"><span class="opt-badge">C.</span><span></strong>Thể tích bình chứa khí tăng và áp suất khí trong bình giảm.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q34')"><span class="opt-badge">D.</span><span></strong>Thể tích bình chứa khí tăng và áp suất khí trong bình tăng.</span></button></div>
+      <div class="solution-box" id="p1_q34-sol">
+        <div id="p1_q34-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn A):</strong><br>Khi ta dùng tay <strong>ấn pít-tông</strong> xuống nhanh để bơm xe, thể tích V của khoảng không gian chứa khí bên trong thân bơm bị thu hẹp lại → <strong>Thể tích</strong><strong> V</strong><strong> giảm</strong>.<br><strong>Về mật độ phân tử:</strong> Số lượng phân tử khí không đổi nhưng lại bị &quot;nhốt&quot; trong một khoảng không gian nhỏ hơn, dẫn đến <strong>mật độ phân tử khí (số phân tử trên một đơn vị thể tích) tăng lên</strong>. Vì mật độ phân tử dày đặc hơn và khoảng cách giữa các thành bình ngắn lại, nên trong mỗi giây, <strong>số lần các phân tử khí lao vào va chạm với thành bình và pít-tông tăng lên đáng kể</strong>, làm cho <strong>áp suất khí trong bình tăng lên</strong>.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q35-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 35.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q35')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Khi mở nắp lọ nước hoa trong phòng kín, chỉ sau vài phút mùi thơm đã lan khắp phòng. Nguyên nhân chủ yếu của hiện tượng này là gì?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q35')"><span class="opt-badge">A.</span><span>Không khí trong phòng bị nhiễm mùi do áp suất thay đổi.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q35')"><span class="opt-badge">B.</span><span>Các phân tử mùi có khối lượng nhỏ nên dễ bay hơi và lan tỏa.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q35')"><span class="opt-badge">C.</span><span>Các phân tử mùi chuyển động hỗn loạn không ngừng và khuếch tán vào không khí.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q35')"><span class="opt-badge">D.</span><span>Các phân tử mùi có điện tích nên bị hút về mọi phía trong phòng.</span></button></div>
+      <div class="solution-box" id="p1_q35-sol">
+        <div id="p1_q35-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn C):</strong><br>Theo mô hình động học phân tử chất khí, các phân tử luôn chuyển động hỗn loạn không ngừng và có thể khuếch tán vào môi trường xung quanh. Khi mở nắp lọ, các phân tử mùi thoát ra và lan rộng khắp không khí do chuyển động nhiệt này.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p1_q36-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 36.</span>
+        <button class="retry-btn" onclick="resetQuestion('p1_q36')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Tại sao những quả bóng bay khi để lâu ngày vẫn bị xẹp mặc dù đã buộc chặt?</div>
+      <div class="mcq-options"><button class="mcq-opt" data-ltr="A" onclick="checkMCQ(this, 'A', 'p1_q36')"><span class="opt-badge">A.</span><span></strong>Vì khi mới thổi, không khí từ miệng vào bóng còn nóng, sau đó lạnh dần nên co lại.</span></button><button class="mcq-opt" data-ltr="B" onclick="checkMCQ(this, 'B', 'p1_q36')"><span class="opt-badge">B.</span><span><strong> </strong>Vì giữa các phân tử của chất làm vỏ bóng có khoảng cách nên các phân tử không khí có thể qua đó thoát ra ngoài.</span></button><button class="mcq-opt" data-ltr="C" onclick="checkMCQ(this, 'C', 'p1_q36')"><span class="opt-badge">C.</span><span></strong>Vì cao su là chất đàn hồi nên sau khi bị thổi căng nó tự động co lại.</span></button><button class="mcq-opt" data-ltr="D" onclick="checkMCQ(this, 'D', 'p1_q36')"><span class="opt-badge">D.</span><span></strong>Vì không khí nhẹ nên có thể chui qua chỗ buộc ra ngoài.</span></button></div>
+      <div class="solution-box" id="p1_q36-sol">
+        <div id="p1_q36-status"></div>
+        <div><strong>Lời giải chi tiết (Chọn B):</strong><br>Không khí và vỏ bóng bay đều được cấu tạo từ các phân tử, giữa các phân tử có khoảng cách, vậy nên sau một khoảng thời gian, các phân tử khí sẽ len löi qua khoảng cách giữa các phân tử vỏ bóng bay thoát ra ngoài, làm cho lượng khí bên trong bóng bay giảm dần, quả bóng xẹp dần.</div>
+      </div>
+    </div>
+    
+<div class="section-title">PHẦN II. Câu trắc nghiệm đúng sai (6 câu)</div>
+
+    <div class="question-card" id="p2_q1-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 1.</span>
+        <button class="retry-btn" onclick="resetQuestion('p2_q1')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Trong các phát biểu sau đây, phát biểu nào đúng, phát biểu nào sai?</div>
+      
+        <div class="tf-row" id="p2_q1-a">
+          <div class="tf-statement"><strong>a)</strong> Các phân tử chất khí chuyển động hỗn loạn, không ngừng.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q1', 'a', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q1', 'a', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q1-b">
+          <div class="tf-statement"><strong>b)</strong> Các phân tử chất khí chuyển động xung quanh các vị trí cân bằng cố định.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q1', 'b', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q1', 'b', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q1-c">
+          <div class="tf-statement"><strong>c)</strong> Các phân tử chất khí hoàn toàn không va chạm với nhau.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q1', 'c', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q1', 'c', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q1-d">
+          <div class="tf-statement"><strong>d)</strong> Các phân tử chất khí gây ra áp suất khi va chạm với thành bình chứa.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q1', 'd', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q1', 'd', false, this)">Sai</button>
+          </div>
+        </div>
+        
+      <div class="solution-box" id="p2_q1-sol">
+        <div id="p2_q1-status"></div>
+        <div><strong>Lời giải chi tiết:</strong><br><strong>a) Đúng</strong><strong> -</strong> Đây là đặc điểm cơ bản nhất của chuyển động nhiệt của phân tử chất khí. <br><strong>b) Sai</strong><strong> -</strong> Các phân tử khí chuyển động hỗn loạn không ngừng, không có vị trí cân bằng cố định.<br><strong>c) Sai</strong><strong> -</strong> Các phân tử khí va chạm với nhau và va chạm với thành bình chứa nó gây ra áp suất.<br><strong>d</strong><strong>) Đúng</strong><strong> -</strong> Áp suất chất khí chính là hệ quả của các va chạm liên tục của các phân tử lên thành bình chứa.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p2_q2-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 2.</span>
+        <button class="retry-btn" onclick="resetQuestion('p2_q2')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Chọn Đúng / Sai cho các phát biểu sau về khí lí tưởng.</div>
+      
+        <div class="tf-row" id="p2_q2-a">
+          <div class="tf-statement"><strong>a)</strong> Khí lí tưởng là khí mà khối lượng của các phân tử khí có thể bỏ qua.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q2', 'a', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q2', 'a', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q2-b">
+          <div class="tf-statement"><strong>b)</strong> Khí lí tưởng là khí mà thể tích của các phân tử có thể bỏ qua.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q2', 'b', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q2', 'b', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q2-c">
+          <div class="tf-statement"><strong>c)</strong> Khí lí tưởng là khí mà các phân tử luôn hút nhau ở khoảng cách gần.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q2', 'c', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q2', 'c', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q2-d">
+          <div class="tf-statement"><strong>d)</strong> Khí lí tưởng là khí có thể gây áp suất lên thành bình.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q2', 'd', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q2', 'd', false, this)">Sai</button>
+          </div>
+        </div>
+        
+      <div class="solution-box" id="p2_q2-sol">
+        <div id="p2_q2-status"></div>
+        <div><strong>Lời giải chi tiết:</strong><br><strong>a) Sai.</strong> Trong mô hình khí lí tưởng, ta bỏ qua kích thước (thể tích riêng) của phân tử, nhưng <strong>không bao giờ bỏ qua khối lượng</strong> của chúng. Khối lượng là yếu tố quyết định động năng và áp suất của chất khí.<br><strong>b) Đúng.</strong> Đây là giả thiết cơ bản của khí lí tưởng; coi các phân tử là chất điểm, nghĩa là thể tích của các phân tử đó có thể coi như bằng 0 so với thể tích bình chứa.<br><strong>c)</strong> <strong>sai. </strong>Trong mô hình khí lí tưởng, các phân tử được coi là <strong>không có lực tương tác</strong>, kể cả hút hay đẩy. Các phân tử chỉ tương tác với nhau khi xảy ra va chạm đàn hồi.<br><strong>d)</strong> <strong>Đúng.</strong> Các phân tử chuyển động hỗn loạn, va chạm vào thành bình và truyền xung lượng, từ đó gây ra áp suất lên thành bình chứa.</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p2_q3-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 3.</span>
+        <button class="retry-btn" onclick="resetQuestion('p2_q3')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Trong các phát biểu sau đây, phát biểu nào đúng, phát biểu nào sai?</div>
+      
+        <div class="tf-row" id="p2_q3-a">
+          <div class="tf-statement"><strong>a)</strong> Khoảng cách giữa các phân tử khí lí tưởng rất lớn so với kích thước mỗi phân tử nên có thể bỏ qua kích thước của chúng.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q3', 'a', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q3', 'a', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q3-b">
+          <div class="tf-statement"><strong>b)</strong> Khi không va chạm, có thể bỏ qua lực tương tác giữa các phân tử khí lí tưởng.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q3', 'b', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q3', 'b', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q3-c">
+          <div class="tf-statement"><strong>c)</strong> Các phân tử khí lí tưởng luôn chuyển động thẳng đều.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q3', 'c', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q3', 'c', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q3-d">
+          <div class="tf-statement"><strong>d)</strong> Khi va chạm với thành bình chứa, phân tử khí lí tưởng truyền động lượng cho thành bình và dừng lại.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q3', 'd', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q3', 'd', false, this)">Sai</button>
+          </div>
+        </div>
+        
+      <div class="solution-box" id="p2_q3-sol">
+        <div id="p2_q3-status"></div>
+        <div><strong>Lời giải chi tiết:</strong><br><strong>a) Đúng</strong>. Đây là giả thiết cơ sở để xem các phân tử khí lí tưởng là các chất điểm. Vì khoảng cách giữa chúng rất lớn so với kích thước thật, nên việc coi chúng là chất điểm không gây sai số đáng kể khi tính toán các thông số.        <br><strong>b) Đúng</strong>. Trong mô hình khí lí tưởng, giả thiết là các phân tử không có lực tương tác (hút hoặc đẩy) khi chúng ở khoảng cách xa nhau. Chúng chỉ tương tác (va chạm) khi tiếp xúc trực tiếp.<br><strong>c) Sai</strong>. Các phân tử khí lí tưởng chuyển động hỗn loạn không ngừng. Mặc dù giữa hai lần va chạm, chúng chuyển động thẳng đều, nhưng sau mỗi lần va chạm, hướng và vận tốc của chúng sẽ thay đổi. Do đó, quỹ đạo chung của một phân tử là một đường gấp khúc, không phải là một chuyển động thẳng đều duy nhất.<br><strong>d) Sai</strong>. Khi va chạm với thành bình, các phân tử khí thực hiện va chạm đàn hồi. Chúng không dừng lại mà sẽ bật ngược trở lại (thay đổi vận tốc/động lượng) để tiếp tục chuyển động. Chính sự thay đổi động lượng này của phân tử là nguyên nhân tạo ra lực tác dụng lên thành bình (áp suất).</div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p2_q4-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 4.</span>
+        <button class="retry-btn" onclick="resetQuestion('p2_q4')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Một bình kín chứa 6,02.1023 phân tử khí Nitrogen (N2) ở nhiệt độ 0 độ C và áp suất 1 atm. Hãy chọn Đúng hoặc Sai cho các phát biểu dưới đây:</div>
+      
+        <div class="tf-row" id="p2_q4-a">
+          <div class="tf-statement"><strong>a)</strong> 1 mol khí Nitrogen (N2) có khối lượng là 14 gam.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q4', 'a', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q4', 'a', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q4-b">
+          <div class="tf-statement"><strong>b)</strong> Số mol khí Nitrogen trong bình là 1 mol.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q4', 'b', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q4', 'b', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q4-c">
+          <div class="tf-statement"><strong>c)</strong> Khối lượng khí Nitrogen trong bình là 28 gam.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q4', 'c', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q4', 'c', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q4-d">
+          <div class="tf-statement"><strong>d)</strong> Thể tích của bình ở điều kiện tiêu chuẩn là 22,4 m3.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q4', 'd', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q4', 'd', false, this)">Sai</button>
+          </div>
+        </div>
+        
+      <div class="solution-box" id="p2_q4-sol">
+        <div id="p2_q4-status"></div>
+        <div><strong>Lời giải chi tiết:</strong><br><strong>a) Sai</strong><strong> – </strong>Khối lượng mol của khí N2 là 2.14 = 28 gam.<br><strong>b) Đúng</strong><strong> – </strong>Số mol khí: <br><strong>c) </strong><strong>Đúng – </strong>Khối lượng khí trong bình: <br><strong>d) Sai</strong><strong> – </strong>Thể tích bình khí:<strong> </strong></div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p2_q5-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 5.</span>
+        <button class="retry-btn" onclick="resetQuestion('p2_q5')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Một bình kín chứa 3, 01.1023 nguyên tử khí heli ở nhiệt độ 00 C và áp suất 1 atm. Chọn đúng / sai trong các phát biểu dưới đây</div>
+      
+        <div class="tf-row" id="p2_q5-a">
+          <div class="tf-statement"><strong>a)</strong> <strong>a</strong><strong>)</strong> Theo giả thiết 1 mol khí heli ở điều kiện tiêu chuẩn là 00 C và áp suất 1 atm thì chứa N = 6, 02.1023 nguyên tử và có thể tích là 22,4 lít và có khối lượng là 2 gam.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q5', 'a', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q5', 'a', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q5-b">
+          <div class="tf-statement"><strong>b)</strong> <strong><u>b</u></strong><strong><u>)</u></strong><u> </u>Với bình kín chứa N = 3, 01.1023 nguyên tử khí heli ở nhiệt độ 00 C và áp suất 1 atm thì có số mol là 0,5 mol.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q5', 'b', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q5', 'b', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q5-c">
+          <div class="tf-statement"><strong>c)</strong> <strong>c</strong><strong>)</strong> Với bình kín chứa N = 3, 01.1023 nguyên tử khí heli ở nhiệt độ 00 C và áp suất 1 atm thì có khối lượng khí heli trong bình là 1 gam.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q5', 'c', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q5', 'c', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q5-d">
+          <div class="tf-statement"><strong>d)</strong> <strong>d</strong><strong>)</strong> Với bình kín chứa N = 3, 01.1023 nguyên tử khí heli ở nhiệt độ 00 C và áp suất 1 atm thì có thể tích của bình là 11,2 m3</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q5', 'd', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q5', 'd', false, this)">Sai</button>
+          </div>
+        </div>
+        
+      <div class="solution-box" id="p2_q5-sol">
+        <div id="p2_q5-status"></div>
+        <div><strong>Lời giải chi tiết:</strong><br>a) <strong>S</strong><strong>ai</strong> - 1 mol khí heli ở điều kiện tiêu chuẩn là 00 C và áp suất 1 atm thì chứa N = 6, 02.1023 nguyên tử, có thể tích là 22,4 lít và có khối lượng m = M = <strong>4 gam</strong> (khối lượng của 1 mol)<br>b) <strong>Đ</strong><strong>úng</strong> - Số mol khí heli<br>c) <strong>S</strong><strong>ai</strong><strong> -</strong> Khối lượng khí heli trong bình là <br>d) <strong>S</strong><strong>ai</strong> - Thể tích khí heli trong bình là </div>
+      </div>
+    </div>
+    
+
+    <div class="question-card" id="p2_q6-card">
+      <div class="q-header-row">
+        <span class="q-header">Câu 6.</span>
+        <button class="retry-btn" onclick="resetQuestion('p2_q6')">Làm lại câu này</button>
+      </div>
+      <div class="q-text">Cho 3 bình có cùng dung tích ở cùng nhiệt độ chứa các khí như sau:</div>
+      
+        <div class="tf-row" id="p2_q6-a">
+          <div class="tf-statement"><strong>a)</strong> <strong><u>a</u></strong><strong><u>)</u></strong><u> </u>Số mol của bình (1) là 2 mol.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q6', 'a', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q6', 'a', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q6-b">
+          <div class="tf-statement"><strong>b)</strong> <strong>b</strong><strong>)</strong> Số mol của bình (2) là 0,05 mol.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q6', 'b', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q6', 'b', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q6-c">
+          <div class="tf-statement"><strong>c)</strong> <strong><u>c</u></strong><strong><u>)</u></strong><u> </u>Số mol của bình (3) là 0,25 mol.</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q6', 'c', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q6', 'c', false, this)">Sai</button>
+          </div>
+        </div>
+        
+        <div class="tf-row" id="p2_q6-d">
+          <div class="tf-statement"><strong>d)</strong> <strong>d</strong><strong>)</strong> Bình (1) có áp suất lớn nhất, bình (2) có áp suất nhỏ nhất</div>
+          <div class="tf-btns">
+            <button class="tf-btn" data-val="true" onclick="checkTF('p2_q6', 'd', true, this)">Đúng</button>
+            <button class="tf-btn" data-val="false" onclick="checkTF('p2_q6', 'd', false, this)">Sai</button>
+          </div>
+        </div>
+        
+      <div class="solution-box" id="p2_q6-sol">
+        <div id="p2_q6-status"></div>
+        <div><strong>Lời giải chi tiết:</strong><br>a) <strong>đúng</strong> - Số mol khí hidro   <br>b) <strong>sai</strong> - Số mol khí cacbonic <br>c) <strong>đúng</strong> - Số mol khí nitơ <br>d) <strong>S</strong><strong>ai</strong> - Do 3 bình có cùng thể tích và nhiệt độ, bình nào có nhiều phân tử khí hơn, sẽ có áp suất lớn hơn, dựa vào số mol khí mỗi bình, ta có áp suất bình (1) lớn nhất, áp suất bình (3) nhỏ nhất.</div>
+      </div>
+    </div>
+    
+</div>
+
+<script>
+  const ANSWER_KEY = {"p1_q1": {"type": "mcq", "correct": "D"}, "p1_q2": {"type": "mcq", "correct": "B"}, "p1_q3": {"type": "mcq", "correct": "B"}, "p1_q4": {"type": "mcq", "correct": "D"}, "p1_q5": {"type": "mcq", "correct": "B"}, "p1_q6": {"type": "mcq", "correct": "B"}, "p1_q7": {"type": "mcq", "correct": "C"}, "p1_q8": {"type": "mcq", "correct": "C"}, "p1_q9": {"type": "mcq", "correct": "B"}, "p1_q10": {"type": "mcq", "correct": "B"}, "p1_q11": {"type": "mcq", "correct": "C"}, "p1_q12": {"type": "mcq", "correct": "C"}, "p1_q13": {"type": "mcq", "correct": "A"}, "p1_q14": {"type": "mcq", "correct": "D"}, "p1_q15": {"type": "mcq", "correct": "D"}, "p1_q16": {"type": "mcq", "correct": "C"}, "p1_q17": {"type": "mcq", "correct": "D"}, "p1_q18": {"type": "mcq", "correct": "B"}, "p1_q19": {"type": "mcq", "correct": "B"}, "p1_q20": {"type": "mcq", "correct": "C"}, "p1_q21": {"type": "mcq", "correct": "B"}, "p1_q22": {"type": "mcq", "correct": "A"}, "p1_q23": {"type": "mcq", "correct": "D"}, "p1_q24": {"type": "mcq", "correct": "A"}, "p1_q25": {"type": "mcq", "correct": "D"}, "p1_q26": {"type": "mcq", "correct": "B"}, "p1_q27": {"type": "mcq", "correct": "A"}, "p1_q28": {"type": "mcq", "correct": "C"}, "p1_q29": {"type": "mcq", "correct": "A"}, "p1_q30": {"type": "mcq", "correct": "A"}, "p1_q31": {"type": "mcq", "correct": "D"}, "p1_q32": {"type": "mcq", "correct": "A"}, "p1_q33": {"type": "mcq", "correct": "C"}, "p1_q34": {"type": "mcq", "correct": "A"}, "p1_q35": {"type": "mcq", "correct": "C"}, "p1_q36": {"type": "mcq", "correct": "B"}, "p2_q1": {"type": "tf", "subs": {"a": true, "b": false, "c": false, "d": true}}, "p2_q2": {"type": "tf", "subs": {"a": false, "b": true, "c": false, "d": true}}, "p2_q3": {"type": "tf", "subs": {"a": true, "b": true, "c": false, "d": false}}, "p2_q4": {"type": "tf", "subs": {"a": false, "b": true, "c": true, "d": false}}, "p2_q5": {"type": "tf", "subs": {"a": false, "b": true, "c": false, "d": false}}, "p2_q6": {"type": "tf", "subs": {"a": true, "b": false, "c": true, "d": false}}};
+  const state = {};
+
+  function updateScore() {
+    let done = 0, ok = 0;
+    for (const [qid, meta] of Object.entries(ANSWER_KEY)) {
+      if (state[qid] && state[qid].done) done++;
+      if (state[qid] && state[qid].ok) ok++;
+    }
+    document.getElementById('done-count').textContent = done + '/42';
+    document.getElementById('correct-count').textContent = ok;
+  }
+
+  function checkMCQ(btn, chosen, qid) {
+    if (state[qid] && state[qid].done) return;
+    const correct = ANSWER_KEY[qid].correct;
+    state[qid] = { done: true, ok: (chosen === correct) };
+    const buttons = btn.parentElement.querySelectorAll('.mcq-opt');
+    buttons.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.ltr === correct) b.classList.add('correct');
+    });
+    const statusEl = document.getElementById(qid + '-status');
+    if (chosen === correct) {
+      statusEl.innerHTML = '<span class="status-tag ok">✓ Chính xác!</span>';
+    } else {
+      btn.classList.add('wrong');
+      statusEl.innerHTML = '<span class="status-tag err">✗ Chưa đúng (Đáp án đúng là ' + correct + ')</span>';
+    }
+    document.getElementById(qid + '-sol').classList.add('show');
+    updateScore();
+  }
+
+  function checkTF(qid, sub, chosen, btn) {
+    if (!state[qid]) state[qid] = { subs: {}, done: false, ok: false };
+    if (state[qid].subs[sub] !== undefined) return;
+    const expected = ANSWER_KEY[qid].subs[sub];
+    const isOk = (chosen === expected);
+    state[qid].subs[sub] = isOk;
+    const btns = btn.parentElement.querySelectorAll('.tf-btn');
+    btns.forEach(b => b.disabled = true);
+    btn.classList.add(isOk ? 'selected-correct' : 'selected-wrong');
+    if (!isOk) {
+      btns.forEach(b => {
+        if ((b.dataset.val === 'true') === expected) b.classList.add('selected-correct');
+      });
+    }
+    if (Object.keys(state[qid].subs).length === 4) {
+      state[qid].done = true;
+      const allOk = Object.values(state[qid].subs).every(v => v === true);
+      state[qid].ok = allOk;
+      const statusEl = document.getElementById(qid + '-status');
+      statusEl.innerHTML = allOk
+        ? '<span class="status-tag ok">✓ Xuất sắc! Đúng cả 4/4 ý.</span>'
+        : '<span class="status-tag err">! Hoàn thành 4 ý – Xem giải thích chi tiết bên dưới.</span>';
+      document.getElementById(qid + '-sol').classList.add('show');
+      updateScore();
+    }
+  }
+
+  function resetQuestion(qid) {
+    delete state[qid];
+    const card = document.getElementById(qid + '-card');
+    card.querySelectorAll('.mcq-opt').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct', 'wrong');
+    });
+    card.querySelectorAll('.tf-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('selected-correct', 'selected-wrong');
+    });
+    const sol = document.getElementById(qid + '-sol');
+    if (sol) sol.classList.remove('show');
+    updateScore();
+  }
+
+  function resetAll() {
+    for (const qid of Object.keys(ANSWER_KEY)) {
+      resetQuestion(qid);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
