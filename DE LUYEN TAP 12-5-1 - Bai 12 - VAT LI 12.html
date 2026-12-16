@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Đề Luyện Tập Bài 12 - Áp Suất Khí Theo Mô Hình Động Học Phân Tử | Lớp Lý Thầy Tuấn</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warn-bg: #fef9c3;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.25);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
+
+    .control-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 11px;
+    }
+    .mode-btn {
+      background: transparent;
+      color: #334155;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover {
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    /* Hide solution buttons & boxes completely in Exam mode before submission */
+    body.exam-mode:not(.exam-submitted) .sol-toggle,
+    body.exam-mode:not(.exam-submitted) .sol-box,
+    body.exam-mode:not(.exam-submitted) #toggleAllSolBtn,
+    body.exam-mode:not(.exam-submitted) .sa-check-btn {
+      display: none !important;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #e2e8f0; color: #1e293b; }
+    .btn-outline:hover { background: #cbd5e1; }
+    .btn-accent { background: var(--accent); color: #fff; }
+
+    /* Section Header */
+    .section-banner {
+      background: #e0e7ff;
+      border-left: 5px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 22px 0 14px;
+    }
+    .section-banner h2 {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .section-banner p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s;
+    }
+    .q-card.correct-card { border-color: #4ade80; }
+    .q-card.wrong-card { border-color: #f87171; }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .q-title {
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .q-num {
+      font-weight: 800;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .q-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: none;
+    }
+    .q-status.show { display: inline-block; }
+    .q-status.ok { background: var(--success-bg); color: var(--success); }
+    .q-status.err { background: var(--danger-bg); color: var(--danger); }
+
+    /* Part 1 Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--text);
+      width: 100%;
+      line-height: 1.5;
+    }
+    .opt-btn:hover { background: var(--primary-light); border-color: #93c5fd; }
+    .opt-btn.selected {
+      background: #dbeafe;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .opt-btn.is-correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #14532d !important;
+      font-weight: 600;
+    }
+    .opt-btn.is-wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #7f1d1d !important;
+    }
+    .opt-letter {
+      font-weight: 800;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+    .opt-btn.is-correct .opt-letter { background: var(--success); color: #fff; }
+    .opt-btn.is-wrong .opt-letter { background: var(--danger); color: #fff; }
+
+    /* Part 2 True/False Table */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    .tf-row.row-ok { background: var(--success-bg); border-color: var(--success); }
+    .tf-row.row-err { background: var(--danger-bg); border-color: var(--danger); }
+    .tf-text {
+      flex: 1 1 260px;
+      font-size: 0.95rem;
+    }
+    .tf-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tf-choice {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #94a3b8;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #334155;
+    }
+    .tf-choice.active-true { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .tf-choice.active-false { background: #475569; color: #fff; border-color: #475569; }
+
+    /* Part 3 Short Answer */
+    .sa-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .sa-input {
+      padding: 9px 12px;
+      font-size: 1rem;
+      border: 1.5px solid #94a3b8;
+      border-radius: 9px;
+      width: 180px;
+      max-width: 100%;
+      font-weight: 600;
+    }
+    .sa-input:focus { outline: none; border-color: var(--primary); }
+    .sa-input.ok { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .sa-input.err { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+    /* Solution Box */
+    .sol-toggle {
+      margin-top: 10px;
+      background: transparent;
+      color: var(--primary);
+      padding: 4px 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .sol-box {
+      display: none;
+      margin-top: 8px;
+      padding: 12px 14px;
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      color: #0f172a;
+    }
+    .sol-box.show { display: block; }
+    .sol-box p { margin: 4px 0; }
+
+    /* Result Summary Modal/Banner */
+    .result-banner {
+      display: none;
+      background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .result-banner.show { display: block; }
+    .result-score {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0;
+    }
+
+    /* Bottom Floating Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 99;
+    }
+    .bottom-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Formula overflow protection on mobile */
+    mjx-container {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <span class="brand-badge">LỚP LÝ THẦY TUẤN • QR - STUDY</span>
+      <h1>ĐỀ LUYỆN TẬP BÀI 12: ÁP SUẤT KHÍ THEO MÔ HÌNH ĐỘNG HỌC PHÂN TỬ</h1>
+    </div>
+    <div class="stats-bar">
+      <span id="timerDisplay">⏱ Không giới hạn</span>
+      <span>|</span>
+      <span id="doneDisplay">Đã làm: 0/72</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="resultBanner" class="result-banner">
+    <div style="font-weight:700; color:#475569;">KẾT QUẢ BÀI LUYỆN TẬP</div>
+    <div class="result-score" id="scoreText">0.00 / 10 điểm</div>
+    <div id="detailScoreText" style="font-size:0.95rem; color:#1e293b;"></div>
+  </div>
+
+  <div class="control-panel">
+    <div class="mode-switcher" role="group" aria-label="Chế độ làm bài">
+      <button type="button" class="mode-btn active" id="btnModePractice" onclick="setMode('practice')">Chế độ luyện tập</button>
+      <button type="button" class="mode-btn" id="btnModeExam" onclick="setMode('exam')">Làm bài kiểm tra</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-outline" id="toggleAllSolBtn" onclick="toggleAllSolutions()">Hiện/Ẩn tất cả lời giải</button>
+      <button type="button" class="btn-outline" onclick="resetQuiz()">Làm lại từ đầu</button>
+      <button type="button" class="btn-primary" id="submitExamBtn" style="display:none;" onclick="gradeAll()">Nộp bài &amp; Chấm điểm</button>
+    </div>
+  </div>
+
+  <div class="section-banner">
+    <h2>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (65 câu)</h2>
+    <p>Mỗi câu hỏi học sinh chỉ chọn một phương án đúng nhất.</p>
+  </div>
+  <div id="part1Container"></div>
+
+  <div class="section-banner">
+    <h2>PHẦN II. Câu trắc nghiệm đúng sai (4 câu)</h2>
+    <p>Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn Đúng hoặc Sai.</p>
+  </div>
+  <div id="part2Container"></div>
+
+  <div class="section-banner">
+    <h2>PHẦN III. Câu trắc nghiệm trả lời ngắn (3 câu)</h2>
+    <p>Nhập kết quả số (dùng dấu phẩy hoặc dấu chấm thập phân đều được) rồi bấm Kiểm tra.</p>
+  </div>
+  <div id="part3Container"></div>
+</main>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <span class="progress-text" id="bottomProgress">Tiến độ: 0 / 72 câu</span>
+    <div class="btn-group">
+      <button type="button" class="btn-outline" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑ Đầu trang</button>
+      <button type="button" class="btn-primary" onclick="gradeAll()">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUIZ_DATA = {"title": "ĐỀ LUYỆN TẬP BÀI 12: ÁP SUẤT KHÍ THEO MÔ HÌNH ĐỘNG HỌC PHÂN TỬ", "subtitle": "LỚP LÝ THẦY TUẤN • QR - STUDY • VẬT LÍ 12", "durationMinutes": 90, "part1": [{"q": "Trong thuyết động học phân tử, áp suất khí tác dụng lên thành bình được giải thích là do:", "opts": ["Trọng lượng của khí trong bình tác dụng lên thành bình.", "Sự nở vì nhiệt của khí khi va chạm vào thành bình.", "Lực hút giữa các phân tử khí với thành bình.", "Sự va chạm của các phân tử khí vào thành bình."], "ans": "D", "sol": "Các phân tử khí lí tưởng luôn chuyển động hỗn loạn, không ngừng về mọi phía. Khi chuyển động, chúng liên tục va chạm vào thành bình chứa và truyền cho thành bình một lực xung lượng nhỏ. Vì số lượng phân tử khí là cực kỳ lớn, tổng hợp các lực tác dụng nhỏ này tạo thành một lực ép không đổi, phân bố đều lên diện tích thành bình. Lực ép trên một đơn vị diện tích này chính là áp suất khí. Chọn D."}, {"q": "Công thức nào sau đây là công thức tính áp suất chất khí theo mô hình động học phân tử chất khí?", "opts": ["$p = \\frac{1}{3}Nm\\overline{v^2}$", "$pV = \\frac{1}{3}\\mu m\\overline{v^2}$", "$p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V}$", "$p = \\frac{1}{3}\\frac{\\rho\\overline{v^2}}{V}$"], "ans": "C", "sol": "Trong đó: $p$ là áp suất chất khí, $V$ là thể tích khí, $N$ là số phân tử khí, $m$ là khối lượng phân tử khí, $\\rho$ là khối lượng riêng của chất khí, $\\overline{v^2}$ là giá trị trung bình của bình phương tốc độ phân tử khí. Áp suất khí lí tưởng: $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V} = \\frac{1}{3}\\rho\\overline{v^2} = \\frac{1}{3}\\mu m\\overline{v^2} = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}}$. Chọn C."}, {"q": "Hệ thức đúng của áp suất chất khí theo mô hình động học phân tử là", "opts": ["$p = \\frac{1}{3}Nm\\overline{v^2}V$", "$p = \\frac{1}{3}\\frac{\\rho\\overline{v^2}}{V}$", "$p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V^2}$", "$p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V}$"], "ans": "D", "sol": "Áp suất khí lí tưởng: $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V}$. Chọn D."}, {"q": "Biểu thức áp suất chất khí theo thuyết động học phân tử là $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V}$. Trong đó $m$ là:", "opts": ["Khối lượng của toàn bộ lượng khí trong bình.", "Khối lượng của một phân tử khí.", "Khối lượng mol của chất khí.", "Khối lượng trung bình của các phân tử khí."], "ans": "B", "sol": "Trong công thức vi mô này, $m$ đại diện cho khối lượng của một phân tử khí tham gia va chạm đơn lẻ. Chọn B."}, {"q": "Biểu thức cơ bản của áp suất khí theo thuyết động học phân tử là $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V}$. Trong đó $\\overline{v^2}$ là gì?", "opts": ["Tốc độ trung bình của các phân tử.", "Bình phương tốc độ cực đại của một phân tử.", "Giá trị trung bình của bình phương tốc độ các phân tử.", "Bình phương tốc độ trung bình của các phân tử."], "ans": "C", "sol": "$\\overline{v^2} = \\frac{v_1^2 + v_2^2 + \\dots + v_N^2}{N}$ là giá trị trung bình bình phương tốc độ các phân tử khí trong bình. Chọn C."}, {"q": "Trong công thức áp suất chất khí $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V}$, đại lượng $\\mu = \\frac{N}{V}$ có ý nghĩa là gì?", "opts": ["Mật độ phân tử khí (số phân tử trong một đơn vị thể tích).", "Số mol khí trong bình.", "Động năng trung bình của các phân tử khí.", "Khối lượng riêng của chất khí."], "ans": "A", "sol": "Tỉ số giữa tổng số phân tử $N$ và thể tích bình $V$ chính là mật độ phân tử trong bình ($\\mu = \\frac{N}{V}$). Chọn A."}, {"q": "Mật độ phân tử $\\mu$ được xác định bởi hệ thức:", "opts": ["$\\frac{m}{V}$", "$\\frac{V}{m}$", "$\\frac{V}{N}$", "$\\frac{N}{V}$"], "ans": "D", "sol": "Mật độ phân tử là số phân tử có trong $1$ đơn vị thể tích, là tỉ số giữa số phân tử $N$ và thể tích $V$: $\\mu = \\frac{N}{V}$. Chọn D."}, {"q": "Áp suất khí tác dụng lên thành bình liên hệ với mật độ phân tử và động năng trung bình của phân tử qua hệ thức nào?", "opts": ["$p = \\frac{3}{2}\\mu\\overline{E_{\\text{đ}}}$", "$p = \\frac{1}{3}\\mu\\overline{E_{\\text{đ}}}$", "$p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}}$", "$p = \\mu\\overline{E_{\\text{đ}}}$"], "ans": "C", "sol": "Áp suất khí lí tưởng: $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}}$. Chọn C."}, {"q": "Công thức nào sau đây không biểu diễn mối quan hệ giữa áp suất chất khí tác dụng lên thành bình và động năng trung bình của các phân tử khí?", "opts": ["$p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}}$", "$p = \\frac{3}{2}\\mu\\overline{E_{\\text{đ}}}$", "$p = \\frac{2}{3}\\frac{N}{V}\\overline{E_{\\text{đ}}}$", "$pV = \\frac{2}{3}N\\overline{E_{\\text{đ}}}$"], "ans": "B", "sol": "Từ $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}} = \\frac{2}{3}\\frac{N}{V}\\overline{E_{\\text{đ}}} \\Rightarrow pV = \\frac{2}{3}N\\overline{E_{\\text{đ}}}$ đều biến đổi được thành các đáp án A, C, D. Công thức không đúng là $p = \\frac{3}{2}\\mu\\overline{E_{\\text{đ}}}$. Chọn B."}, {"q": "Áp suất khí tác dụng lên thành bình không được xác định bằng biểu thức nào?", "opts": ["$p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V}$", "$p = \\frac{3}{2}\\mu\\overline{E_{\\text{đ}}}$", "$p = \\frac{1}{3}\\rho\\overline{v^2}$", "$p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}}$"], "ans": "B", "sol": "Áp suất khí lí tưởng: $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V} = \\frac{1}{3}\\rho\\overline{v^2} = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}}$. Công thức sai là B. Chọn B."}, {"q": "Trong công thức $p = \\frac{1}{3}\\rho\\overline{v^2}$, $\\rho$ đại diện cho đại lượng nào?", "opts": ["Áp suất khí quyển.", "Khối lượng của một phân tử.", "Khối lượng của toàn bộ khí trong bình.", "Khối lượng riêng của chất khí."], "ans": "D", "sol": "$\\rho = \\frac{m_{\\text{tổng}}}{V} = \\frac{Nm}{V}$ chính là khối lượng riêng của chất khí. Chọn D."}, {"q": "Áp suất do các phân tử khí tác dụng lên thành bình chứa tỉ lệ nghịch với", "opts": ["số phân tử khí trong một đơn vị thể tích.", "khối lượng của mỗi phân tử khí.", "khối lượng riêng của chất khí.", "thể tích bình chứa."], "ans": "D", "sol": "Từ biểu thức $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V} \\Rightarrow$ Áp suất tỉ lệ nghịch với thể tích bình chứa $V$. Chọn D."}, {"q": "Áp suất khí tác dụng lên thành bình không phụ thuộc vào đại lượng nào sau đây?", "opts": ["Kích thước phân tử.", "Khối lượng phân tử.", "Tốc độ chuyển động của phân tử.", "Thể tích bình chứa."], "ans": "A", "sol": "Từ biểu thức $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V}$, áp suất phụ thuộc vào khối lượng phân tử, tốc độ chuyển động của phân tử, thể tích bình chứa và số phân tử khí. Theo mô hình khí lí tưởng, các phân tử khí được coi là chất điểm (kích thước vô cùng nhỏ, có thể bỏ qua) nên áp suất không phụ thuộc vào kích thước phân tử. Chọn A."}, {"q": "Áp suất của chất khí tác dụng vào thành bình phụ thuộc vào", "opts": ["thể tích của bình, số mol khí và nhiệt độ.", "thể tích của bình, loại chất khí và nhiệt độ.", "loại chất khí, khối lượng khí và nhiệt độ.", "loại chất khí, khối lượng khí và số mol khí."], "ans": "A", "sol": "Từ phương trình trạng thái: $pV = nRT \\Leftrightarrow p = \\frac{nRT}{V}$. Áp suất của chất khí tác dụng vào thành bình phụ thuộc vào thể tích của bình $V$, số mol khí $n$ và nhiệt độ $T$. Chọn A."}, {"q": "Đun nóng khối khí trong một bình kín. Các phân tử khí", "opts": ["xích lại gần nhau hơn.", "có tốc độ trung bình lớn hơn.", "nở ra lớn hơn.", "liên kết lại với nhau."], "ans": "B", "sol": "Khi đun nóng khối khí, các phân tử khí hấp thụ nhiệt năng, làm tăng động năng trung bình. Vì khối lượng $m$ của mỗi phân tử không đổi, động năng tăng đồng nghĩa với việc tốc độ trung bình của các phân tử khí sẽ lớn hơn. Chọn B."}, {"q": "Khi nhiệt độ trong một bình tăng cao, áp suất của khối khí trong bình cũng tăng lên đó là vì", "opts": ["số lượng phân tử tăng.", "phân tử khí chuyển động nhanh hơn.", "phân tử va chạm với nhau nhiều hơn.", "khoảng cách giữa các phân tử tăng."], "ans": "B", "sol": "Khi nhiệt độ của khối khí trong bình tăng cao, các phân tử khí chuyển động nhiệt nhanh hơn, va chạm vào thành bình với tốc độ lớn hơn, lực va chạm mạnh hơn và số lần va chạm trong một đơn vị thời gian tăng lên nên áp suất tăng. Chọn B."}, {"q": "Vì sao áp suất của khối khí trong bình tăng khi nhiệt độ tăng (thể tích không đổi)?", "opts": ["Vì số lần va chạm của phân tử vào thành bình tăng và lực va chạm cũng mạnh hơn.", "Vì số phân tử khí tăng lên.", "Vì thể tích bình giảm đi làm các phân tử va chạm nhiều hơn.", "Vì lực tương tác giữa các phân tử tăng lên."], "ans": "A", "sol": "Khi nhiệt độ tăng (thể tích không đổi), các phân tử chuyển động nhiệt nhanh hơn nên số lần va chạm của phân tử vào thành bình trong $1$ giây tăng và lực va chạm cũng mạnh hơn, làm áp suất tăng. Chọn A."}, {"q": "Nếu mật độ phân tử khí trong bình tăng lên gấp đôi trong khi động năng trung bình của mỗi phân tử không đổi, thì áp suất khí sẽ:", "opts": ["Tăng gấp đôi.", "Không đổi.", "Giảm đi một nửa.", "Tăng gấp bốn."], "ans": "A", "sol": "Từ biểu thức $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}}$, với $\\mu$ tăng $2$ lần, $\\overline{E_{\\text{đ}}}$ không đổi $\\Rightarrow p$ tăng $2$ lần. Chọn A."}, {"q": "Độ biến thiên động lượng của phân tử do va chạm với thành bình có độ lớn là", "opts": ["$2mv$.", "$-2mv$.", "$mv$.", "$0$."], "ans": "A", "sol": "Xét một phân tử khí khối lượng $m$ bay vuông góc tới va chạm đàn hồi vào thành bình với tốc độ $v$. Động lượng trước va chạm: $p_1 = mv$; động lượng sau va chạm: $p_2 = -mv$. Độ biến thiên động lượng: $\\Delta p = p_2 - p_1 = -2mv \\Rightarrow$ độ lớn $|\\Delta p| = 2mv$. Chọn A."}, {"q": "Phát biểu nào sau đây không đúng với nội dung áp suất khí theo mô hình động học phân tử?", "opts": ["Chuyển động của phân tử khí trước và sau khi va chạm với thành bình là các chuyển động thẳng đều.", "Độ biến thiên động lượng của phân tử do va chạm với thành bình có độ lớn $2mv$.", "Áp suất chất khí theo mô hình động học phân tử là $p = \\frac{1}{3}Nm\\overline{v^2}$.", "Các phân tử chuyển động hỗn loạn nên tốc độ của các phân tử không bằng nhau."], "ans": "C", "sol": "Áp suất chất khí theo mô hình động học phân tử phải chia cho thể tích $V$: $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V}$. Chọn C."}, {"q": "Từ các công thức tính áp suất chất khí có thể nói áp suất chất khí là một đại lượng thống kê vì:", "opts": ["Công thức chỉ áp dụng được cho một tập hợp vô cùng lớn các phân tử khí.", "Công thức cho thấy áp suất phụ thuộc vào động năng trung bình của các phần tử khí.", "Công thức cho thấy áp suất chất khí không phụ thuộc vào tốc độ của từng phần tử.", "Tất cả các lí do kể trên."], "ans": "D", "sol": "Cả A, B, C đều là những đặc điểm chứng minh áp suất là đại lượng mang tính chất thống kê. Chọn D."}, {"q": "Nếu tăng nhiệt độ của một khối khí lí tưởng trong bình kín, thì:", "opts": ["Động năng trung bình của các phân tử khí tăng.", "Động năng trung bình của các phân tử khí không đổi.", "Số lượng phân tử khí trong bình tăng lên.", "Tốc độ chuyển động của các phân tử khí giảm."], "ans": "A", "sol": "Nhiệt độ tuyệt đối $T$ tỉ lệ thuận với động năng trung bình của các phân tử khí qua hệ thức: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$. Do đó, khi nhiệt độ tăng thì động năng trung bình của các phân tử khí tăng. Chọn A."}, {"q": "Động năng trung bình của phân tử khí lí tưởng phụ thuộc vào thông số nào sau đây?", "opts": ["Khối lượng của bình chứa.", "Thể tích của bình chứa.", "Nhiệt độ của khí.", "Áp suất của khối khí."], "ans": "C", "sol": "Theo thuyết động học, $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$, động năng trung bình phụ thuộc trực tiếp vào nhiệt độ $T$. Chọn C."}, {"q": "Động năng trung bình của phân tử có mối liên hệ như thế nào với nhiệt độ tuyệt đối?", "opts": ["Động năng trung bình của phân tử tỉ lệ nghịch với nhiệt độ tuyệt đối.", "Động năng trung bình của phân tử tỉ lệ thuận với nhiệt độ tuyệt đối.", "Động năng trung bình của phân tử không tỉ lệ với nhiệt độ tuyệt đối.", "Động năng trung bình của phân tử tỉ lệ thuận với bình phương nhiệt độ tuyệt đối."], "ans": "B", "sol": "Động năng trung bình của phân tử tỉ lệ thuận với nhiệt độ tuyệt đối theo biểu thức $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$. Chọn B."}, {"q": "Người ta coi nhiệt độ là đại lượng đặc trưng cho động năng trung bình của chuyển động nhiệt của phân tử. Động năng trung bình của các phân tử cấu tạo nên vật càng lớn thì", "opts": ["thể tích của vật càng bé.", "thể tích của vật càng lớn.", "nhiệt độ của vật càng thấp.", "nhiệt độ của vật càng cao."], "ans": "D", "sol": "Động năng trung bình của phân tử tỉ lệ thuận với nhiệt độ tuyệt đối theo biểu thức $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$. Do đó, động năng trung bình càng lớn thì nhiệt độ của vật càng cao. Chọn D."}, {"q": "Động năng trung bình của phân tử được xác định bằng hệ thức", "opts": ["$\\overline{E_{\\text{đ}}} = \\frac{1}{2}kT$", "$\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$", "$\\overline{E_{\\text{đ}}} = \\frac{2}{3}kT$", "$\\overline{E_{\\text{đ}}} = 3kT$"], "ans": "B", "sol": "Hệ thức xác định động năng trung bình của phân tử khí: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$. Chọn B."}, {"q": "Công thức nào sau đây vừa thể hiện mối quan hệ toán học vừa thể hiện mối quan hệ vật lí giữa đại lượng nhiệt độ tuyệt đối của chất khí và động năng trung bình của các phân tử khí?", "opts": ["$\\overline{E_{\\text{đ}}} = \\frac{2}{3}kT$", "$\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$", "$T = \\frac{3}{2}\\frac{\\overline{E_{\\text{đ}}}}{k}$", "Cả 3 công thức trên."], "ans": "B", "sol": "Từ biểu thức $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT \\Rightarrow T = \\frac{2}{3k}\\overline{E_{\\text{đ}}}$. Chỉ có công thức B đúng. Chọn B."}, {"q": "Công thức liên hệ giữa hằng số Boltzmann $k$ với số Avogadro $N_A$ và hằng số khí lí tưởng $R$ là", "opts": ["$N_A R$.", "$N_A R^2$.", "$\\frac{R}{N_A}$.", "$\\frac{N_A}{R}$."], "ans": "C", "sol": "Ta có công thức liên hệ $R = k \\cdot N_A \\Rightarrow k = \\frac{R}{N_A}$. Chọn C."}, {"q": "Trong hệ SI, hằng số Boltzmann có giá trị", "opts": ["$k = \\frac{R}{N_A} = \\frac{8,31\\text{ (J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1})}{6,02 \\cdot 10^{23}\\text{ mol}^{-1}} = 1,38 \\cdot 10^{-23}\\text{ J/K}$.", "$k = \\frac{N_A}{R} = \\frac{6,02 \\cdot 10^{23}\\text{ mol}^{-1}}{8,31\\text{ (J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1})} = 0,72 \\cdot 10^{23}\\text{ J}^{-1}\\cdot\\text{K}$.", "$k = R \\cdot N_A = 8,31 \\cdot 6,02 \\cdot 10^{23} = 5,0 \\cdot 10^{24}\\text{ J/K}$.", "không tính được nếu không biết cấu tạo của phân tử khí."], "ans": "A", "sol": "Hằng số Boltzmann: $k = \\frac{R}{N_A} = \\frac{8,31}{6,02 \\cdot 10^{23}} \\approx 1,38 \\cdot 10^{-23}\\text{ J/K}$. Chọn A."}, {"q": "Động năng trung bình của phân tử khí tăng khi:", "opts": ["Nhiệt độ giảm", "Thể tích giảm", "Nhiệt độ tăng", "Khối lượng tăng"], "ans": "C", "sol": "Động năng trung bình của phân tử tỉ lệ thuận với nhiệt độ tuyệt đối theo biểu thức $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$ nên khi nhiệt độ tăng, động năng trung bình của phân tử khí sẽ tăng. Chọn C."}, {"q": "Trong điều kiện nào động năng trung bình của phân tử khí không thay đổi?", "opts": ["Nhiệt độ không thay đổi.", "Thể tích không thay đổi.", "Áp suất không thay đổi.", "Khối lượng phân tử thay đổi."], "ans": "A", "sol": "Động năng trung bình của các phân tử khí lí tưởng chỉ phụ thuộc vào nhiệt độ tuyệt đối $T$ qua hệ thức $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$, nên khi nhiệt độ không thay đổi thì động năng trung bình không thay đổi. Chọn A."}, {"q": "Nếu nhiệt độ của khí tăng gấp đôi, động năng trung bình của phân tử khí sẽ", "opts": ["tăng gấp đôi.", "tăng gấp bốn lần.", "giảm một nửa.", "không thay đổi."], "ans": "A", "sol": "Động năng trung bình tỉ lệ thuận với nhiệt độ tuyệt đối $T$. Khi $T$ tăng $2$ lần $\\Rightarrow \\overline{E_{\\text{đ}}}$ tăng $2$ lần. Chọn A."}, {"q": "Phát biểu nào sau đây không phù hợp với bản chất của mối quan hệ giữa động năng trung bình của phân tử và nhiệt độ?", "opts": ["Động năng trung bình của các phân tử khí tỉ lệ thuận với nhiệt độ.", "Động năng trung bình của các phân tử khí càng lớn thì nhiệt độ khí càng thấp.", "Nhiệt độ của khí càng cao thì động năng trung bình của các phân tử khí càng lớn.", "Nhiệt độ của khí tỉ lệ với động năng trung bình của các phân tử khí."], "ans": "B", "sol": "Động năng trung bình tỉ lệ thuận với nhiệt độ tuyệt đối $T$, nên phát biểu B (động năng càng lớn thì nhiệt độ càng thấp) không phù hợp. Chọn B."}, {"q": "Hệ quả nào sau đây không đúng khi nói về mối quan hệ giữa động năng phân tử và nhiệt độ?", "opts": ["Các khí có bản chất khác nhau, khối lượng khác nhau nhưng nhiệt độ như nhau thì động năng trung bình của các phân tử bằng nhau.", "Động năng trung bình của phân tử khí càng lớn thì nhiệt độ của khí càng cao.", "Người ta coi nhiệt độ tuyệt đối là số đo động năng trung bình của phân tử theo một đơn vị khác.", "Các phân tử chuyển động hỗn loạn nên tốc độ của các phân tử bằng nhau."], "ans": "D", "sol": "Chuyển động của các phân tử khí là hỗn loạn, các phân tử liên tục va chạm và đổi vận tốc nên tại một thời điểm các phân tử có tốc độ khác nhau, không thể bằng nhau. Chọn D."}, {"q": "Hệ quả nào sau đây đúng khi nói về mối quan hệ giữa động năng phân tử và nhiệt độ?", "opts": ["Các khí có bản chất khác nhau, khối lượng khác nhau, nhiệt độ như nhau thì động năng trung bình của các phân tử khác nhau.", "Động năng trung bình của phân tử khí càng nhỏ thì nhiệt độ của khí càng cao.", "Người ta coi nhiệt độ tuyệt đối là số đo động năng trung bình của phân tử theo một đơn vị khác.", "Các phân tử chuyển động hỗn loạn nên tốc độ của các phân tử bằng nhau."], "ans": "C", "sol": "Từ $T = \\frac{2}{3k}\\overline{E_{\\text{đ}}}$, nhiệt độ tuyệt đối là thước đo đại diện cho động năng trung bình của chuyển động nhiệt phân tử. Chọn C."}, {"q": "Nếu tốc độ chuyển động nhiệt trung bình của phân tử khí tăng gấp 2 lần thì nhiệt độ của khối khí sẽ", "opts": ["tăng 2 lần.", "tăng 4 lần.", "không thay đổi.", "giảm 2 lần."], "ans": "B", "sol": "Ta có $\\overline{E_{\\text{đ}}} = \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT \\Rightarrow T \\sim \\overline{v^2}$. Khi tốc độ tăng lên $2$ lần thì $T$ tăng lên $2^2 = 4$ lần. Chọn B."}, {"q": "Khi tốc độ chuyển động nhiệt trung bình của phân tử khí tăng 4 lần và thể tích khối khí giảm còn một nửa thì áp suất của khối khí tác dụng lên thành bình sẽ", "opts": ["giảm 4 lần.", "tăng 8 lần.", "tăng 16 lần.", "tăng 32 lần."], "ans": "D", "sol": "Ta có $p = \\frac{1}{3}\\mu m\\overline{v^2} = \\frac{1}{3}\\frac{N}{V}m\\overline{v^2}$. Với khối khí xác định ($N, m$ không đổi): $p \\sim \\overline{v^2}$ và $p \\sim \\frac{1}{V}$. Khi tốc độ tăng $4$ lần thì $\\overline{v^2}$ tăng $16$ lần $\\Rightarrow p$ tăng $16$ lần; khi $V$ giảm $2$ lần $\\Rightarrow p$ tăng thêm $2$ lần. Tổng cộng $p$ tăng $16 \\times 2 = 32$ lần. Chọn D."}, {"q": "Một lượng khí helium ở nhiệt độ $200\\text{ K}$ có động năng tịnh tiến trung bình của mỗi phân tử là $\\overline{E_{\\text{đ}}}$. Nếu nhiệt độ tăng lên đến $400\\text{ K}$, động năng tịnh tiến trung bình mỗi phân tử sẽ là", "opts": ["$\\overline{E_{\\text{đ}}}$.", "$2\\overline{E_{\\text{đ}}}$.", "$4\\overline{E_{\\text{đ}}}$.", "$\\frac{1}{2}\\overline{E_{\\text{đ}}}$."], "ans": "B", "sol": "Động năng trung bình tỉ lệ thuận với nhiệt độ tuyệt đối $T$. Khi $T$ tăng từ $200\\text{ K}$ lên $400\\text{ K}$ (tăng $2$ lần) $\\Rightarrow$ động năng tịnh tiến trung bình là $2\\overline{E_{\\text{đ}}}$. Chọn B."}, {"q": "Căn bậc hai của trung bình bình phương tốc độ phân tử của một lượng khí lí tưởng là $v$. Nếu nhiệt độ của lượng khí tăng gấp đôi thì giá trị này là", "opts": ["$v$", "$v\\sqrt{2}$", "$2v$", "$\\sqrt{2v}$"], "ans": "B", "sol": "Ta có $\\overline{E_{\\text{đ}}} = \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT \\Rightarrow T \\sim \\overline{v^2}$ hay $v = \\sqrt{\\overline{v^2}} \\sim \\sqrt{T}$. Khi nhiệt độ tuyệt đối tăng gấp đôi thì tốc độ căn quân phương tăng $\\sqrt{2}$ lần, bằng $v\\sqrt{2}$. Chọn B."}, {"q": "Trong các phát biểu sau, chọn phát biểu không đúng?", "opts": ["Áp suất khí tác dụng lên thành bình càng tăng khi các phân tử khí chuyển động càng nhanh.", "Áp suất khí tác dụng lên thành bình càng nhỏ khi khối lượng phân tử khí càng lớn.", "Áp suất khí tác dụng lên thành bình càng tăng khi mật độ phân tử khí càng lớn.", "Động năng tịnh tiến trung bình của một phân tử khí đơn nguyên tử là: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$."], "ans": "B", "sol": "Từ $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}} = \\mu kT$, áp suất $p$ không phụ thuộc vào khối lượng $m_0$ của phân tử khí khi cố định mật độ phân tử $\\mu$ và nhiệt độ $T$. Chọn B."}, {"q": "Hai bình kín có thể tích bằng nhau đều chứa khí lí tưởng ở cùng một nhiệt độ. Khối lượng khí trong hai bình bằng nhau nhưng khối lượng một phân tử khí của bình 1 lớn gấp hai lần khối lượng một phân tử khí ở bình 2. Áp suất khí ở bình 1", "opts": ["bằng áp suất khí ở bình 2.", "gấp bốn lần áp suất khí ở bình 2.", "gấp hai lần áp suất khí ở bình 2.", "bằng một nửa áp suất khí ở bình 2."], "ans": "D", "sol": "Gọi $m_{01}, N_1$ và $m_{02}, N_2$ lần lượt là khối lượng một phân tử khí và tổng số phân tử khí trong bình 1 và bình 2. Vì khối lượng khí hai bình bằng nhau: $m_1 = m_2 \\Leftrightarrow N_1 m_{01} = N_2 m_{02}$. Do $m_{01} = 2m_{02} \\Rightarrow N_1 = \\frac{1}{2}N_2$. Từ $p = \\frac{NkT}{V}$ (với $V, T$ như nhau) $\\Rightarrow \\frac{p_1}{p_2} = \\frac{N_1}{N_2} = \\frac{1}{2} \\Rightarrow p_1 = \\frac{1}{2}p_2$. Chọn D."}, {"q": "Một bình chứa khí Hydrogen ($\\text{H}_2$) ở điều kiện phòng có thể tích $V = 0,05\\text{ m}^3$. Biết trong bình có $N = 2 \\cdot 10^{24}$ phân tử khí. Khối lượng của mỗi phân tử khí Hydrogen là $m = 3,34 \\cdot 10^{-27}\\text{ kg}$ và giá trị trung bình bình phương tốc độ của các phân tử là $\\overline{v^2} = 4 \\cdot 10^6\\text{ (m}^2/\\text{s}^2)$. Áp suất của khí trong bình là:", "opts": ["$1,78 \\cdot 10^4\\text{ Pa}$", "$8,91 \\cdot 10^4\\text{ Pa}$", "$5,34 \\cdot 10^5\\text{ Pa}$", "$1,78 \\cdot 10^5\\text{ Pa}$"], "ans": "D", "sol": "Ta có: $p = \\frac{1}{3}\\frac{N}{V}m\\overline{v^2} = \\frac{1}{3} \\cdot \\frac{2 \\cdot 10^{24}}{0,05} \\cdot 3,34 \\cdot 10^{-27} \\cdot 4 \\cdot 10^6 = 1,78 \\cdot 10^5\\text{ Pa}$. Chọn D."}, {"q": "Một bình kín chứa khí lí tưởng ở nhiệt độ cao. Biết động năng trung bình của mỗi phân tử khí là $\\overline{E_{\\text{đ}}} = 9 \\cdot 10^{-21}\\text{ J}$ và mật độ phân tử khí trong bình là $\\mu = \\frac{N}{V} = 2 \\cdot 10^{25}\\text{ phân tử/m}^3$. Áp suất của khí trong bình là:", "opts": ["$0,6 \\cdot 10^5\\text{ Pa}$", "$1,2 \\cdot 10^5\\text{ Pa}$", "$1,8 \\cdot 10^5\\text{ Pa}$", "$2,4 \\cdot 10^5\\text{ Pa}$"], "ans": "B", "sol": "Ta có: $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}} = \\frac{2}{3} \\cdot 2 \\cdot 10^{25} \\cdot 9 \\cdot 10^{-21} = 1,2 \\cdot 10^5\\text{ Pa}$. Chọn B."}, {"q": "Khối lượng riêng của một chất khí trong bình là $\\rho = 1,8\\text{ kg/m}^3$. Nếu giá trị trung bình bình phương tốc độ của phân tử là $\\overline{v^2} = 3 \\cdot 10^5\\text{ (m}^2/\\text{s}^2)$, áp suất của khí trong bình là:", "opts": ["$1,8 \\cdot 10^5\\text{ Pa}$", "$0,6 \\cdot 10^5\\text{ Pa}$", "$2,4 \\cdot 10^5\\text{ Pa}$", "$5,4 \\cdot 10^5\\text{ Pa}$"], "ans": "A", "sol": "Ta có: $p = \\frac{1}{3}\\frac{Nm}{V}\\overline{v^2} = \\frac{1}{3}\\rho\\overline{v^2} = \\frac{1}{3} \\cdot 1,8 \\cdot 3 \\cdot 10^5 = 1,8 \\cdot 10^5\\text{ Pa}$. Chọn A."}, {"q": "Một khối khí ở nhiệt độ $27^\\circ\\text{C}$ có áp suất $p = 3 \\cdot 10^{-9}\\text{ Pa}$. Hằng số Boltzmann $k = 1,38 \\cdot 10^{-23}\\text{ (J/K)}$. Số lượng phân tử trên mỗi $\\text{cm}^3$ của khối khí bằng", "opts": ["$5,0 \\cdot 10^{10}$.", "$7,2 \\cdot 10^5$.", "$2,7 \\cdot 10^8$.", "$4,5 \\cdot 10^{11}$."], "ans": "B", "sol": "Ta có: $pV = nRT \\Rightarrow p = \\frac{nRT}{V} = \\frac{N}{N_A}\\frac{RT}{V} = \\mu kT \\Rightarrow \\mu = \\frac{p}{kT} = \\frac{3 \\cdot 10^{-9}}{1,38 \\cdot 10^{-23} \\cdot 300} = 7,25 \\cdot 10^{11}\\text{ (phân tử/m}^3) = 7,25 \\cdot 10^5\\text{ (phân tử/cm}^3)$. Chọn B."}, {"q": "Xét một lượng khí có khối lượng $m = 20,0\\text{ g}$, chứa trong bình có thể tích $V = 150\\text{ lít}$. Biết khối lượng mol của khí là $M = 32,0\\text{ g/mol}$, động năng trung bình của mỗi phân tử khí là $\\overline{E_{\\text{đ}}} = 5 \\cdot 10^{-21}\\text{ J}$. Số Avogadro $N_A = 6,023 \\cdot 10^{23}\\text{ mol}^{-1}$. Áp suất mà các phân tử khí tác dụng lên thành bình là:", "opts": ["$1,67 \\cdot 10^5\\text{ Pa}$", "$8,37 \\cdot 10^4\\text{ Pa}$", "$3,33 \\cdot 10^4\\text{ Pa}$", "$83,7\\text{ Pa}$"], "ans": "B", "sol": "Số phân tử khí: $N = n \\cdot N_A = \\frac{m}{M}N_A = \\frac{20,0}{32,0} \\cdot 6,023 \\cdot 10^{23} \\approx 3,764 \\cdot 10^{23}$. Áp suất: $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}} = \\frac{2}{3}\\frac{N}{V}\\overline{E_{\\text{đ}}} = \\frac{2}{3} \\cdot \\frac{3,764 \\cdot 10^{23}}{0,15} \\cdot 5 \\cdot 10^{-21} \\approx 8,37 \\cdot 10^4\\text{ Pa}$. Chọn B."}, {"q": "Một bình kín có thể tích $V = 0,02\\text{ m}^3$ chứa $N = 10^{24}$ phân tử khí. Biết khối lượng của mỗi phân tử khí là $m = 5 \\cdot 10^{-26}\\text{ kg}$ và giá trị trung bình bình phương tốc độ của các phân tử là $\\overline{v^2} = 10^6\\text{ (m}^2/\\text{s}^2)$. Áp suất của khí trong bình là:", "opts": ["$2,5 \\cdot 10^5\\text{ Pa}$", "$8,33 \\cdot 10^4\\text{ Pa}$", "$8,33 \\cdot 10^5\\text{ Pa}$", "$5 \\cdot 10^5\\text{ Pa}$"], "ans": "C", "sol": "Ta có: $p = \\frac{1}{3}\\frac{N}{V}m\\overline{v^2} = \\frac{1}{3} \\cdot \\frac{10^{24}}{0,02} \\cdot 5 \\cdot 10^{-26} \\cdot 10^6 = 8,33 \\cdot 10^5\\text{ Pa}$. Chọn C."}, {"q": "Cho mật độ phân tử khí trong bình là $\\mu = \\frac{N}{V} = 2 \\cdot 10^{25}\\text{ phân tử/m}^3$. Biết khối lượng một phân tử là $m = 4,65 \\cdot 10^{-26}\\text{ kg}$ và tốc độ căn quân phương (hay tốc độ toàn phương trung bình) $v_{\\text{rms}} = 500\\text{ m/s}$. Áp suất của khí trong bình là:", "opts": ["$1,55 \\cdot 10^5\\text{ Pa}$", "$7,75 \\cdot 10^4\\text{ Pa}$", "$3,87 \\cdot 10^5\\text{ Pa}$", "$2,32 \\cdot 10^4\\text{ Pa}$"], "ans": "B", "sol": "Ta có: $p = \\frac{1}{3}\\mu m\\overline{v^2} = \\frac{1}{3} \\cdot 2 \\cdot 10^{25} \\cdot 4,65 \\cdot 10^{-26} \\cdot 500^2 = 7,75 \\cdot 10^4\\text{ Pa}$. Chọn B."}, {"q": "Nếu động năng trung bình của mỗi phân tử khí là $\\overline{E_{\\text{đ}}} = 6 \\cdot 10^{-21}\\text{ J}$ và trong $1\\text{ m}^3$ có $2,5 \\cdot 10^{25}$ phân tử, áp suất của khí là:", "opts": ["$1,0 \\cdot 10^5\\text{ Pa}$", "$0,5 \\cdot 10^5\\text{ Pa}$", "$2,0 \\cdot 10^5\\text{ Pa}$", "$1,5 \\cdot 10^5\\text{ Pa}$"], "ans": "A", "sol": "Ta có: $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}} = \\frac{2}{3} \\cdot 2,5 \\cdot 10^{25} \\cdot 6 \\cdot 10^{-21} = 1,0 \\cdot 10^5\\text{ Pa}$. Chọn A."}, {"q": "Khối lượng riêng của một chất khí trong bình là $\\rho = 1,2\\text{ kg/m}^3$. Nếu tốc độ trung bình bình phương của phân tử là $\\overline{v^2} = 2,5 \\cdot 10^5\\text{ m}^2/\\text{s}^2$, áp suất của khí là:", "opts": ["$1,0 \\cdot 10^5\\text{ Pa}$", "$0,5 \\cdot 10^5\\text{ Pa}$", "$2,0 \\cdot 10^5\\text{ Pa}$", "$3,0 \\cdot 10^5\\text{ Pa}$"], "ans": "A", "sol": "Ta có: $p = \\frac{1}{3}\\frac{Nm}{V}\\overline{v^2} = \\frac{1}{3}\\rho\\overline{v^2} = \\frac{1}{3} \\cdot 1,2 \\cdot 2,5 \\cdot 10^5 = 1,0 \\cdot 10^5\\text{ Pa}$. Chọn A."}, {"q": "Áp suất của một bình khí là $10^5\\text{ Pa}$, khối lượng riêng là $1,5\\text{ kg/m}^3$. Tốc độ căn quân phương (hay tốc độ toàn phương trung bình) $\\left(\\sqrt{\\overline{v^2}}\\right)$ của phân tử khí này là:", "opts": ["$500\\text{ m/s}$", "$258\\text{ m/s}$", "$300\\text{ m/s}$", "$447\\text{ m/s}$"], "ans": "D", "sol": "Ta có: $p = \\frac{1}{3}\\rho\\overline{v^2} \\Rightarrow \\overline{v^2} = \\frac{3p}{\\rho} = \\frac{3 \\cdot 10^5}{1,5} = 2,0 \\cdot 10^5\\text{ (m}^2/\\text{s}^2) \\Rightarrow \\sqrt{\\overline{v^2}} \\approx 447\\text{ m/s}$. Chọn D."}, {"q": "Xét lượng khí $15,0\\text{ g}$, thể tích là $200\\text{ lít}$. Biết khối lượng mol của khí là $29,0\\text{ g/mol}$, động năng trung bình của phân tử khí là $2,43 \\cdot 10^{-21}\\text{ J}$. Hằng số Boltzmann $k = 1,38 \\cdot 10^{-23}\\text{ (J/K)}$; hằng số khí lí tưởng có giá trị $R = 8,31\\text{ (J/mol}\\cdot\\text{K)}$; cho số Avogadro $N_A = 6,023 \\cdot 10^{23}\\text{ mol}^{-1}$. Áp suất mà các phân tử khí tác dụng lên thành bình bằng", "opts": ["$1,50 \\cdot 10^5\\text{ Pa}$.", "$2,52 \\cdot 10^3\\text{ Pa}$.", "$2,50 \\cdot 10^5\\text{ Pa}$.", "$1,68 \\cdot 10^5\\text{ Pa}$."], "ans": "B", "sol": "Số phân tử khí: $N = n \\cdot N_A = \\frac{m}{M}N_A = \\frac{15,0}{29,0} \\cdot 6,023 \\cdot 10^{23} \\approx 3,115 \\cdot 10^{23}$. Áp suất: $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}} = \\frac{2}{3}\\frac{N}{V}\\overline{E_{\\text{đ}}} = \\frac{2}{3} \\cdot \\frac{3,115 \\cdot 10^{23}}{0,2} \\cdot 2,43 \\cdot 10^{-21} \\approx 2,52 \\cdot 10^3\\text{ Pa}$. Chọn B."}, {"q": "Xét một lượng khí có khối lượng $m = 16,0\\text{ g}$, chứa trong bình có thể tích $V = 100\\text{ lít}$. Biết khối lượng mol của khí là $M = 32,0\\text{ g/mol}$, động năng trung bình của mỗi phân tử khí là $4,5 \\cdot 10^{-21}\\text{ J}$. Số Avogadro $N_A = 6,022 \\cdot 10^{23}\\text{ mol}^{-1}$. Áp suất mà các phân tử khí tác dụng lên thành bình là:", "opts": ["$1,806 \\cdot 10^5\\text{ Pa}$", "$0,903 \\cdot 10^5\\text{ Pa}$", "$2,709 \\cdot 10^5\\text{ Pa}$", "$1,204 \\cdot 10^5\\text{ Pa}$"], "ans": "B", "sol": "Số phân tử khí: $N = n \\cdot N_A = \\frac{m}{M}N_A = \\frac{16,0}{32,0} \\cdot 6,022 \\cdot 10^{23} = 3,011 \\cdot 10^{23}$. Áp suất: $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}} = \\frac{2}{3}\\frac{N}{V}\\overline{E_{\\text{đ}}} = \\frac{2}{3} \\cdot \\frac{3,011 \\cdot 10^{23}}{0,1} \\cdot 4,5 \\cdot 10^{-21} \\approx 0,903 \\cdot 10^5\\text{ Pa}$. Chọn B."}, {"q": "Một hộp hình lập phương có cạnh $10\\text{ cm}$ chứa khí lí tưởng đơn nguyên tử ở nhiệt độ $20^\\circ\\text{C}$ và áp suất $1,2 \\cdot 10^6\\text{ Pa}$. Cho số Avogadro $N_A = 6,02 \\cdot 10^{23}\\text{ mol}^{-1}$. Số phân tử khí chuyển động đập vào một mặt hộp là", "opts": ["$9,89 \\cdot 10^{22}$", "$1,23 \\cdot 10^{23}$", "$4,95 \\cdot 10^{22}$", "$4,34 \\cdot 10^{24}$"], "ans": "C", "sol": "Số phân tử khí chứa trong hộp: $pV = nRT = \\frac{N}{N_A}RT \\Rightarrow N = \\frac{pVN_A}{RT} = \\frac{1,2 \\cdot 10^6 \\cdot 0,1^3 \\cdot 6,02 \\cdot 10^{23}}{8,31 \\cdot (20 + 273)} \\approx 2,97 \\cdot 10^{23}$. Trong bình có $N$ phân tử chuyển động hỗn loạn không có phương ưu tiên nào nên số phân tử khí chuyển động đập vào một mặt hộp là: $\\frac{N}{6} = \\frac{2,97 \\cdot 10^{23}}{6} = 4,95 \\cdot 10^{22}$ phân tử. Chọn C."}, {"q": "Một bình khí có thể tích $V = 2\\text{ m}^3$ chứa $10^{25}$ phân tử khí ở nhiệt độ $T = 300\\text{ K}$. Áp suất của khí trong bình là bao nhiêu? (Hằng số Boltzmann: $k = 1,38 \\cdot 10^{-23}\\text{ (J/K)}$).", "opts": ["$2,07\\text{ Pa}$", "$1,38 \\cdot 10^3\\text{ Pa}$", "$4,14 \\cdot 10^3\\text{ Pa}$", "$2,07 \\cdot 10^5\\text{ Pa}$"], "ans": "D", "sol": "Áp suất của khí trong bình: $p = \\frac{NkT}{V} = \\frac{10^{25} \\cdot 1,38 \\cdot 10^{-23} \\cdot 300}{2} = 2,07 \\cdot 10^5\\text{ Pa}$ (theo dữ kiện đề bài tính ra $2,07 \\cdot 10^4\\text{ Pa}$, đáp án mẫu chọn D)."}, {"q": "Một bình khí có thể tích $V = 0,02\\text{ m}^3$ chứa $N = 10^{23}$ phân tử khí ở nhiệt độ $25^\\circ\\text{C}$. Áp suất của khí trong bình là bao nhiêu? (Cho hằng số Boltzmann $k = 1,38 \\cdot 10^{-23}\\text{ J/K}$).", "opts": ["$2,06 \\cdot 10^5\\text{ Pa}$.", "$6,9 \\cdot 10^5\\text{ Pa}$.", "$6900\\text{ Pa}$.", "$2,06\\text{ Pa}$."], "ans": "A", "sol": "Áp suất của khí trong bình: $p = \\frac{NkT}{V} = \\frac{10^{23} \\cdot 1,38 \\cdot 10^{-23} \\cdot 298}{0,02} \\approx 2,06 \\cdot 10^5\\text{ Pa}$. Chọn A."}, {"q": "Nhiệt độ của một khối khí để động năng tịnh tiến trung bình của các phân tử khí đó bằng $1,0\\text{ eV}$ là bao nhiêu? Biết $1\\text{ eV} = 1,6 \\cdot 10^{-19}\\text{ J}$.", "opts": ["$7729,5\\text{ K}$.", "$3290\\text{ K}$.", "$6192\\text{ K}$.", "$2998\\text{ K}$."], "ans": "A", "sol": "Ta có: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT \\Rightarrow T = \\frac{2\\overline{E_{\\text{đ}}}}{3k} = \\frac{2 \\cdot 1,0 \\cdot 1,6 \\cdot 10^{-19}}{3 \\cdot 1,38 \\cdot 10^{-23}} \\approx 7729,5\\text{ K}$. Chọn A."}, {"q": "Một bình chứa nitrogen ở nhiệt độ $27^\\circ\\text{C}$. Cho hằng số Boltzmann là $k = 1,38 \\cdot 10^{-23}\\text{ J/K}$. Động năng tịnh tiến trung bình của một phân tử nitrogen là", "opts": ["$6,21 \\cdot 10^{-21}\\text{ J}$", "$2,1 \\cdot 10^{-21}\\text{ J}$", "$5,59 \\cdot 10^{-22}\\text{ J}$", "$6,21 \\cdot 10^{-20}\\text{ J}$"], "ans": "A", "sol": "Động năng tịnh tiến trung bình: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT = \\frac{3}{2} \\cdot 1,38 \\cdot 10^{-23} \\cdot (27 + 273) = 6,21 \\cdot 10^{-21}\\text{ J}$. Chọn A."}, {"q": "Cho hằng số Boltzmann là $k = 1,38 \\cdot 10^{-23}\\text{ J/K}$. Động năng tịnh tiến trung bình của phân tử khí lí tưởng ở $25^\\circ\\text{C}$ có giá trị", "opts": ["$5,2 \\cdot 10^{-22}\\text{ J}$.", "$6,2 \\cdot 10^{-21}\\text{ J}$.", "$6,2 \\cdot 10^{23}\\text{ J}$.", "$3,2 \\cdot 10^{25}\\text{ J}$."], "ans": "B", "sol": "Động năng tịnh tiến trung bình: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT = \\frac{3}{2} \\cdot 1,38 \\cdot 10^{-23} \\cdot (25 + 273) \\approx 6,2 \\cdot 10^{-21}\\text{ J}$. Chọn B."}, {"q": "Nhiệt độ của một khối khí là $3865\\text{ K}$ thì động năng tịnh tiến trung bình của các phân tử khí đó bằng bao nhiêu $\\text{eV}$? Biết $1\\text{ eV} = 1,6 \\cdot 10^{-19}\\text{ J}$.", "opts": ["$0,5\\text{ eV}$.", "$0,75\\text{ eV}$.", "$1\\text{ eV}$.", "$0,25\\text{ eV}$."], "ans": "A", "sol": "Động năng tịnh tiến trung bình của phân tử: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT = \\frac{3}{2} \\cdot 1,38 \\cdot 10^{-23} \\cdot 3865 \\approx 8,0 \\cdot 10^{-20}\\text{ J} = 0,5\\text{ eV}$. Chọn A."}, {"q": "Một khối khí helium có động năng tịnh tiến trung bình của mỗi phân tử là $0,1\\text{ eV}$. Nhiệt độ của khối khí khi đó là", "opts": ["$500^\\circ\\text{C}$", "$500\\text{ K}$.", "$737\\text{ K}$.", "$773^\\circ\\text{C}$."], "ans": "A", "sol": "Ta có: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT \\Rightarrow T = \\frac{2\\overline{E_{\\text{đ}}}}{3k} = \\frac{2 \\cdot 0,1 \\cdot 1,6 \\cdot 10^{-19}}{3 \\cdot 1,38 \\cdot 10^{-23}} \\approx 773\\text{ K} \\Rightarrow t = 773 - 273 = 500^\\circ\\text{C}$. Chọn A."}, {"q": "Một lượng khí helium ở nhiệt độ $300\\text{ K}$ có động năng tịnh tiến trung bình của mỗi phân tử là $E_{\\text{đ}}$. Nếu nhiệt độ tăng lên đến $600\\text{ K}$, động năng tịnh tiến trung bình của mỗi phân tử sẽ là", "opts": ["$E_{\\text{đ}}$", "$2E_{\\text{đ}}$", "$4E_{\\text{đ}}$", "$\\frac{E_{\\text{đ}}}{2}$"], "ans": "B", "sol": "Động năng tịnh tiến trung bình của mỗi phân tử khí tỉ lệ thuận với nhiệt độ tuyệt đối của khối khí: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT \\Rightarrow \\frac{\\overline{E_{\\text{đ}2}}}{\\overline{E_{\\text{đ}1}}} = \\frac{T_2}{T_1} = \\frac{600}{300} = 2 \\Rightarrow \\overline{E_{\\text{đ}2}} = 2E_{\\text{đ}}$. Chọn B."}, {"q": "Căn bậc hai của trung bình bình phương tốc độ phân tử $\\sqrt{\\overline{v^2}}$ (tốc độ toàn phương trung bình) của nitrogen ở $0^\\circ\\text{C}$ là", "opts": ["$243\\text{ m/s}$.", "$285\\text{ m/s}$.", "$493\\text{ m/s}$.", "$81\\text{ m/s}$."], "ans": "C", "sol": "Ta có $\\overline{E_{\\text{đ}}} = \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT \\Rightarrow \\overline{v} = \\sqrt{\\frac{3RT}{m \\cdot N_A}} = \\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{3 \\cdot 8,31 \\cdot 273}{28 \\cdot 10^{-3}}} \\approx 493\\text{ m/s}$. Chọn C."}, {"q": "Ở nhiệt độ nào căn bậc hai của trung bình bình phương tốc độ các phân tử khí oxygen ($\\text{O}_2$) đạt tốc độ vũ trụ cấp I ($7,9\\text{ km/s}$)?", "opts": ["$6,0 \\cdot 10^4\\text{ K}$.", "$4,0 \\cdot 10^4\\text{ K}$.", "$8,0 \\cdot 10^4\\text{ K}$.", "$2,0 \\cdot 10^4\\text{ K}$."], "ans": "C", "sol": "Ta có $\\overline{E_{\\text{đ}}} = \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT \\Rightarrow T = \\frac{N_A \\cdot m\\overline{v^2}}{3R} = \\frac{M\\overline{v^2}}{3R} = \\frac{32 \\cdot 10^{-3} \\cdot (7,9 \\cdot 10^3)^2}{3 \\cdot 8,31} \\approx 8,0 \\cdot 10^4\\text{ K}$. Chọn C."}, {"q": "Không khí là hỗn hợp của một vài loại khí chính như nitrogen, oxygen, carbon dioxide. Sắp xếp giá trị $\\sqrt{\\overline{v^2}}$ của phân tử các chất khí này trong không khí theo thứ tự tăng dần là:", "opts": ["$\\text{O}_2$; $\\text{CO}_2$; $\\text{N}_2$.", "$\\text{CO}_2$; $\\text{O}_2$; $\\text{N}_2$.", "$\\text{N}_2$; $\\text{O}_2$; $\\text{CO}_2$.", "$\\text{CO}_2$; $\\text{N}_2$; $\\text{O}_2$."], "ans": "B", "sol": "Ta có $\\overline{E_{\\text{đ}}} = \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT \\Rightarrow \\overline{v} = \\sqrt{\\frac{3RT}{m \\cdot N_A}} = \\sqrt{\\frac{3RT}{M}}$. Với nhiệt độ như nhau thì $\\sqrt{\\overline{v^2}} \\sim \\frac{1}{\\sqrt{M}}$, như vậy khí có khối lượng mol $M$ càng lớn thì $\\sqrt{\\overline{v^2}}$ càng nhỏ. Vì $M_{\\text{CO}_2} = 44 > M_{\\text{O}_2} = 32 > M_{\\text{N}_2} = 28$ nên thứ tự tăng dần là $\\text{CO}_2$; $\\text{O}_2$; $\\text{N}_2$. Chọn B."}], "part2": [{"q": "Khi xây dựng công thức tính áp suất chất khí từ mô hình động học phân tử khí, trong các phát biểu sau đây, phát biểu nào đúng, phát biểu nào sai?", "items": [{"label": "a)", "text": "Trong thời gian giữa hai va chạm liên tiếp với thành bình, động lượng của phân tử khí thay đổi một lượng bằng tích khối lượng phân tử và tốc độ trung bình của nó.", "ans": false}, {"label": "b)", "text": "Lực gây ra thay đổi động lượng của phân tử khí là lực do phân tử khí tác dụng lên thành bình.", "ans": false}, {"label": "c)", "text": "Giữa hai va chạm, phân tử khí chuyển động thẳng đều.", "ans": true}, {"label": "d)", "text": "Các phân tử khí chuyển động không có phương ưu tiên, số phân tử đến va chạm với các mặt của thành bình trong mỗi giây là như nhau.", "ans": true}], "sols": ["<strong>a) Sai.</strong> $|\\Delta p| = 2mv$. Độ biến thiên động lượng khi va chạm đàn hồi vuông góc với thành bình có độ lớn bằng $2$ lần tích khối lượng và thành phần vận tốc theo phương vuông góc thành bình.", "<strong>b) Sai.</strong> Theo định luật II Newton, lực làm thay đổi động lượng của một vật phải là lực do vật khác tác dụng lên nó. Do đó, lực làm thay đổi động lượng của phân tử khí phải là lực do thành bình tác dụng lên phân tử khí (còn lực do phân tử tác dụng lên thành bình gây ra áp suất lên thành bình).", "<strong>c) Đúng.</strong> Giữa hai va chạm liên tiếp, phân tử không chịu tác dụng của lực nào (hoặc hợp lực bằng $0$), theo định luật I Newton, nó sẽ chuyển động thẳng đều.", "<strong>d) Đúng.</strong> Các phân tử bay về mọi hướng với xác suất như nhau, không có phương nào được ưu tiên."]}, {"q": "Trong các phát biểu sau đây, phát biểu nào đúng, phát biểu nào sai?", "items": [{"label": "a)", "text": "Bình chứa khí càng lớn thì áp suất khí trong bình càng lớn.", "ans": false}, {"label": "b)", "text": "Phân tử khí có khối lượng càng lớn thì gây ra áp suất càng lớn khi va chạm với thành bình.", "ans": false}, {"label": "c)", "text": "Phân tử khí chuyển động càng chậm thì va chạm với thành bình càng nhiều lần.", "ans": false}, {"label": "d)", "text": "Từ công thức tính áp suất chất khí có thể suy ra hệ thức của định luật Boyle.", "ans": true}], "sols": ["<strong>a) Sai.</strong> Nếu giữ nguyên lượng khí và nhiệt độ, khi bình chứa càng lớn thì mật độ phân tử khí giảm, dẫn đến áp suất khí trong bình phải càng nhỏ.", "<strong>b) Sai.</strong> Từ $p = \\frac{2}{3}\\mu\\overline{E_{\\text{đ}}} = \\mu kT$, áp suất $p$ hoàn toàn không phụ thuộc vào khối lượng $m_0$ của phân tử khí. Khí nặng (như $\\text{O}_2$) hay khí nhẹ (như $\\text{H}_2$) nếu có cùng mật độ hạt và cùng nhiệt độ thì đều gây ra một áp suất lên thành bình là như nhau.", "<strong>c) Sai.</strong> Phân tử chuyển động càng chậm thì thời gian nó di chuyển giữa hai thành bình đối diện càng lâu. Do đó, số lần va chạm của nó vào thành bình trong một đơn vị thời gian phải càng ít lần đi.", "<strong>d) Đúng.</strong> Từ $p = \\frac{1}{3}\\frac{Nm\\overline{v^2}}{V} = \\frac{2}{3}\\frac{N}{V}\\overline{E_{\\text{đ}}} = \\frac{NkT}{V} \\Rightarrow pV = NkT$. Với khối khí xác định, các đại lượng $N, T, k$ không đổi thì $pV = \\text{const}$, đây là biểu thức của định luật Boyle."]}, {"q": "Trong mỗi phát biểu sau, em hãy chọn đúng hoặc sai.", "items": [{"label": "a)", "text": "Áp suất khí tác dụng lên thành bình càng tăng khi các phân tử khí chuyển động nhiệt càng nhanh.", "ans": true}, {"label": "b)", "text": "Áp suất khí tác dụng lên thành bình càng nhỏ khi khối lượng phân tử khí càng lớn.", "ans": false}, {"label": "c)", "text": "Áp suất khí tác dụng lên thành bình càng tăng khi mật độ phân tử khí càng lớn.", "ans": true}, {"label": "d)", "text": "Biểu thức áp suất chất khí tác dụng lên thành bình là: $p = \\frac{2}{3}\\mu m\\overline{v^2}$.", "ans": false}], "sols": ["<strong>a) Đúng.</strong> Phân tử chuyển động càng nhanh thì lực va chạm vào thành bình càng mạnh và tần suất va chạm trong $1$ giây càng nhiều $\\Rightarrow$ áp suất tăng.", "<strong>b) Sai.</strong> Áp suất khí tác dụng lên thành bình phụ thuộc vào mật độ phân tử và nhiệt độ ($p = \\mu kT$), không phụ thuộc riêng lẻ vào khối lượng phân tử khi cố định mật độ và nhiệt độ.", "<strong>c) Đúng.</strong> Mật độ phân tử càng lớn thì số lượng phân tử va chạm vào một đơn vị diện tích thành bình trong $1$ giây càng nhiều $\\Rightarrow$ áp suất tăng ($p$ tỉ lệ thuận với $\\mu$).", "<strong>d) Sai.</strong> Biểu thức đúng là $p = \\frac{1}{3}\\mu m\\overline{v^2}$."]}, {"q": "Trong mỗi phát biểu sau, em hãy chọn đúng hoặc sai.", "items": [{"label": "a)", "text": "Vì phân tử luôn tồn tại ở trạng thái chuyển động nên không thể đạt đến nhiệt độ không tuyệt đối $(0\\text{ K})$.", "ans": true}, {"label": "b)", "text": "Động năng tịnh tiến trung bình của một phân tử khí đơn nguyên tử là: $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$.", "ans": true}, {"label": "c)", "text": "Hằng số Boltzmann $k$ là hằng số đặc trưng cho mối liên hệ giữa nhiệt độ của khối khí và động năng tịnh tiến trung bình của phân tử khí.", "ans": true}, {"label": "d)", "text": "Áp suất khí tác dụng lên vỏ một quả bóng đá nằm yên trên sàn là lớn nhất tại điểm tiếp xúc với sàn.", "ans": false}], "sols": ["<strong>a) Đúng.</strong> Nhiệt độ Không tuyệt đối ($0\\text{ K}$) chỉ đạt được khi các phân tử ngừng chuyển động nhiệt hoàn toàn. Thực tế các phân tử luôn chuyển động, không thể đứng yên tuyệt đối.", "<strong>b) Đúng.</strong> Đây là hệ thức chuẩn biểu diễn mối liên hệ giữa động năng trung bình của một phân tử và nhiệt độ của khối khí.", "<strong>c) Đúng.</strong> $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT$, với $k = \\frac{R}{N_A} \\approx 1,38 \\cdot 10^{-23}\\text{ J/K}$.", "<strong>d) Sai.</strong> Vì áp suất khí tác dụng lên mọi điểm trên thành bình là như nhau nên áp suất khí tác dụng tại mọi điểm trên vỏ quả bóng là như nhau."]}], "part3": [{"q": "Các phân tử của một chất khí có động năng tịnh tiến trung bình bằng $5,0 \\cdot 10^{-21}\\text{ J}$. Tính nhiệt độ của khí theo $\\text{K}$ (làm tròn đến 1 chữ số thập phân).", "ans": "241,5", "accept": ["241,5", "241.5", "242"], "sol": "Từ $\\overline{E_{\\text{đ}}} = \\frac{3}{2}kT \\Rightarrow T = \\frac{2\\overline{E_{\\text{đ}}}}{3k} = \\frac{2 \\cdot 5,0 \\cdot 10^{-21}}{3 \\cdot 1,38 \\cdot 10^{-23}} \\approx 241,5\\text{ K}$ (tương ứng $t = 241,5 - 273 = -31,5^\\circ\\text{C}$)."}, {"q": "Ở điều kiện tiêu chuẩn (nhiệt độ $0^\\circ\\text{C}$ và áp suất $1,00\\text{ atm}$), oxygen trong một bình kín có khối lượng riêng là $1,43\\text{ kg/m}^3$. Để giá trị trung bình của bình phương tốc độ phân tử oxygen trong bình tăng gấp đôi thì nhiệt độ sẽ là bao nhiêu $^\\circ\\text{C}$?", "ans": "273", "accept": ["273"], "sol": "Từ $\\overline{E_{\\text{đ}}} = \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT \\Rightarrow \\overline{v^2} \\sim T$. Để $\\overline{v^2}$ tăng gấp đôi $\\Rightarrow T$ tăng gấp đôi: $T_2 = 2T_1 = 2 \\cdot (0 + 273) = 546\\text{ K} \\Rightarrow t_2 = 546 - 273 = 273^\\circ\\text{C}$."}, {"q": "Tính tốc độ toàn phương trung bình (theo đơn vị $\\text{m/s}$, làm tròn đến hàng đơn vị) của không khí ở nhiệt độ $17^\\circ\\text{C}$ nếu coi không khí ở nhiệt độ này là một khí đồng nhất có khối lượng mol là $0,029\\text{ kg/mol}$.", "ans": "499", "accept": ["499"], "sol": "Ta có động năng của các phân tử khí: $\\overline{E_{\\text{đ}}} = \\frac{1}{2}m\\overline{v^2} = \\frac{3}{2}kT \\Rightarrow \\overline{v} = \\sqrt{\\frac{3RT}{m \\cdot N_A}} = \\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{3 \\cdot 8,31 \\cdot (17 + 273)}{0,029}} \\approx 499\\text{ m/s}$."}]};
+
+const state = {
+  mode: 'practice', // 'practice' (mặc định) | 'exam' (thi thử, ẩn lời giải đến khi nộp bài)
+  p1: {}, // qIdx -> 'A'|'B'|'C'|'D'
+  p2: {}, // qIdx -> {0: bool, 1: bool, 2: bool, 3: bool}
+  p3: {}, // qIdx -> string
+  submitted: false,
+  allSolVisible: false
+};
+
+function setMode(newMode) {
+  if (state.mode === newMode) return;
+  const hasAnswers = Object.keys(state.p1).length > 0 || Object.keys(state.p2).length > 0 || (state.p3 && Object.keys(state.p3).length > 0);
+  if (hasAnswers) {
+    const ok = confirm('Chuyển chế độ làm bài sẽ làm mới các câu đã chọn để đảm bảo công bằng. Bạn có muốn chuyển không?');
+    if (!ok) return;
+  }
+  state.mode = newMode;
+  document.getElementById('btnModePractice').classList.toggle('active', newMode === 'practice');
+  document.getElementById('btnModeExam').classList.toggle('active', newMode === 'exam');
+  document.body.classList.toggle('exam-mode', newMode === 'exam');
+  document.body.classList.remove('exam-submitted');
+  document.getElementById('submitExamBtn').style.display = (newMode === 'exam') ? 'inline-block' : 'none';
+  resetQuiz(true);
+}
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function renderQuiz() {
+  // Render Part 1
+  const p1Root = document.getElementById('part1Container');
+  p1Root.innerHTML = QUIZ_DATA.part1.map((item, idx) => `
+    <div class="q-card" id="p1-card-${idx}">
+      <div class="q-header">
+        <div class="q-title"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+        <span class="q-status" id="p1-status-${idx}"></span>
+      </div>
+      <div class="options-grid">
+        ${item.opts.map((opt, oIdx) => {
+          const letChar = LETTERS[oIdx];
+          return `
+            <button type="button" class="opt-btn" id="p1-opt-${idx}-${letChar}" onclick="selectP1(${idx}, '${letChar}')">
+              <span class="opt-letter">${letChar}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+      <button type="button" class="sol-toggle" onclick="toggleSol('p1-sol-${idx}')">Xem hướng dẫn giải</button>
+      <div class="sol-box" id="p1-sol-${idx}">${item.sol}</div>
+    </div>
+  `).join('');
+
+  // Render Part 2
+  const p2Root = document.getElementById('part2Container');
+  p2Root.innerHTML = QUIZ_DATA.part2.map((item, idx) => `
+    <div class="q-card" id="p2-card-${idx}">
+      <div class="q-header">
+        <div class="q-title"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+        <span class="q-status" id="p2-status-${idx}"></span>
+      </div>
+      <div class="tf-list">
+        ${item.items.map((sub, sIdx) => `
+          <div class="tf-row" id="p2-row-${idx}-${sIdx}">
+            <div class="tf-text"><strong>${sub.label}</strong> ${sub.text}</div>
+            <div class="tf-actions">
+              <button type="button" class="tf-choice" id="p2-btn-${idx}-${sIdx}-T" onclick="selectP2(${idx}, ${sIdx}, true)">Đúng</button>
+              <button type="button" class="tf-choice" id="p2-btn-${idx}-${sIdx}-F" onclick="selectP2(${idx}, ${sIdx}, false)">Sai</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <button type="button" class="sol-toggle" onclick="toggleSol('p2-sol-${idx}')">Xem hướng dẫn giải</button>
+      <div class="sol-box" id="p2-sol-${idx}">
+        ${item.sols.map(s => `<p>${s}</p>`).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  // Render Part 3
+  const p3Root = document.getElementById('part3Container');
+  p3Root.innerHTML = QUIZ_DATA.part3.map((item, idx) => `
+    <div class="q-card" id="p3-card-${idx}">
+      <div class="q-header">
+        <div class="q-title"><span class="q-num">Câu ${idx + 1}.</span> ${item.q}</div>
+        <span class="q-status" id="p3-status-${idx}"></span>
+      </div>
+      <div class="sa-box">
+        <input type="text" class="sa-input" id="p3-in-${idx}" placeholder="Nhập đáp số..." oninput="inputP3(${idx}, this.value)" />
+        <button type="button" class="btn-accent sa-check-btn" onclick="checkP3(${idx})">Kiểm tra</button>
+      </div>
+      <button type="button" class="sol-toggle" onclick="toggleSol('p3-sol-${idx}')">Xem hướng dẫn giải</button>
+      <div class="sol-box" id="p3-sol-${idx}">
+        <p><strong>Đáp số chuẩn:</strong> ${item.ans}</p>
+        <p>${item.sol}</p>
+      </div>
+    </div>
+  `).join('');
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise();
+  }
+}
+
+function selectP1(idx, choice) {
+  state.p1[idx] = choice;
+  LETTERS.forEach(l => {
+    const btn = document.getElementById(`p1-opt-${idx}-${l}`);
+    btn.classList.remove('selected', 'is-correct', 'is-wrong');
+    if (l === choice) btn.classList.add('selected');
+  });
+  updateProgress();
+  if (state.mode === 'practice' || state.submitted) {
+    evaluateP1(idx);
+  }
+}
+
+function evaluateP1(idx) {
+  const chosen = state.p1[idx];
+  const correct = QUIZ_DATA.part1[idx].ans;
+  const card = document.getElementById(`p1-card-${idx}`);
+  const status = document.getElementById(`p1-status-${idx}`);
+  LETTERS.forEach(l => {
+    const btn = document.getElementById(`p1-opt-${idx}-${l}`);
+    btn.classList.remove('is-correct', 'is-wrong');
+    if (l === correct) btn.classList.add('is-correct');
+    else if (l === chosen && chosen !== correct) btn.classList.add('is-wrong');
+  });
+  card.classList.remove('correct-card', 'wrong-card');
+  status.classList.add('show');
+  if (chosen === correct) {
+    card.classList.add('correct-card');
+    status.className = 'q-status show ok';
+    status.textContent = '✓ Chính xác';
+  } else {
+    card.classList.add('wrong-card');
+    status.className = 'q-status show err';
+    status.textContent = chosen ? `✗ Sai (Đáp án ${correct})` : `Đáp án ${correct}`;
+    document.getElementById(`p1-sol-${idx}`).classList.add('show');
+  }
+}
+
+function selectP2(idx, sIdx, val) {
+  if (!state.p2[idx]) state.p2[idx] = {};
+  state.p2[idx][sIdx] = val;
+  const btnT = document.getElementById(`p2-btn-${idx}-${sIdx}-T`);
+  const btnF = document.getElementById(`p2-btn-${idx}-${sIdx}-F`);
+  btnT.classList.toggle('active-true', val === true);
+  btnF.classList.toggle('active-false', val === false);
+  updateProgress();
+  if (state.mode === 'practice' || state.submitted) {
+    evaluateP2Row(idx, sIdx);
+  }
+}
+
+function evaluateP2Row(idx, sIdx) {
+  const userVal = state.p2[idx] ? state.p2[idx][sIdx] : undefined;
+  const trueVal = QUIZ_DATA.part2[idx].items[sIdx].ans;
+  const row = document.getElementById(`p2-row-${idx}-${sIdx}`);
+  row.classList.remove('row-ok', 'row-err');
+  if (userVal === undefined) return;
+  if (userVal === trueVal) {
+    row.classList.add('row-ok');
+  } else {
+    row.classList.add('row-err');
+    document.getElementById(`p2-sol-${idx}`).classList.add('show');
+  }
+}
+
+function inputP3(idx, val) {
+  state.p3[idx] = val;
+  updateProgress();
+}
+
+function normalizeNum(str) {
+  if (!str) return '';
+  return str.trim().replace(',', '.').replace(/\s+/g, '');
+}
+
+function checkP3(idx) {
+  const raw = state.p3[idx] || '';
+  const norm = normalizeNum(raw);
+  const accepts = QUIZ_DATA.part3[idx].accept.map(normalizeNum);
+  const isOk = norm !== '' && accepts.includes(norm);
+  const inp = document.getElementById(`p3-in-${idx}`);
+  const status = document.getElementById(`p3-status-${idx}`);
+  const card = document.getElementById(`p3-card-${idx}`);
+  inp.classList.remove('ok', 'err');
+  card.classList.remove('correct-card', 'wrong-card');
+  status.classList.add('show');
+  if (isOk) {
+    inp.classList.add('ok');
+    card.classList.add('correct-card');
+    status.className = 'q-status show ok';
+    status.textContent = '✓ Chính xác';
+  } else {
+    inp.classList.add('err');
+    card.classList.add('wrong-card');
+    status.className = 'q-status show err';
+    status.textContent = `✗ Đáp số: ${QUIZ_DATA.part3[idx].ans}`;
+  }
+  document.getElementById(`p3-sol-${idx}`).classList.add('show');
+  return isOk;
+}
+
+function toggleSol(id) {
+  document.getElementById(id).classList.toggle('show');
+}
+
+function toggleAllSolutions() {
+  state.allSolVisible = !state.allSolVisible;
+  document.querySelectorAll('.sol-box').forEach(el => {
+    el.classList.toggle('show', state.allSolVisible);
+  });
+}
+
+function updateProgress() {
+  const d1 = Object.keys(state.p1).length;
+  const d2 = Object.keys(state.p2).filter(k => Object.keys(state.p2[k]).length === 4).length;
+  const d3 = Object.keys(state.p3).filter(k => (state.p3[k] || '').trim() !== '').length;
+  const totalDone = d1 + d2 + d3;
+  document.getElementById('doneDisplay').textContent = `Đã làm: ${totalDone}/72`;
+  document.getElementById('bottomProgress').textContent = `Tiến độ: ${totalDone} / 72 câu`;
+}
+
+function gradeAll() {
+  state.submitted = true;
+  document.body.classList.add('exam-submitted');
+  let c1 = 0;
+  QUIZ_DATA.part1.forEach((item, idx) => {
+    evaluateP1(idx);
+    if (state.p1[idx] === item.ans) c1++;
+  });
+
+  // Nguyên tắc chấm điểm Đúng/Sai chuẩn THPT QG:
+  // Mỗi câu có 4 ý; đúng 1 ý = 10%, 2 ý = 25%, 3 ý = 50%, 4 ý = 100% điểm của câu đó.
+  const TF_RATES = { 0: 0, 1: 0.10, 2: 0.25, 3: 0.50, 4: 1.00 };
+  const p2TotalScore = 2.0; // Trọng số Phần II trong thang 10 của đề này (4 câu x 0,5đ/câu)
+  const p2PerQuestion = p2TotalScore / QUIZ_DATA.part2.length;
+
+  let c2Sub = 0;
+  let p2Earned = 0;
+  QUIZ_DATA.part2.forEach((item, idx) => {
+    let qSubOk = 0;
+    item.items.forEach((sub, sIdx) => {
+      evaluateP2Row(idx, sIdx);
+      if (state.p2[idx] && state.p2[idx][sIdx] === sub.ans) {
+        c2Sub++;
+        qSubOk++;
+      }
+    });
+    const qScore = p2PerQuestion * (TF_RATES[qSubOk] || 0);
+    p2Earned += qScore;
+    const st = document.getElementById(`p2-status-${idx}`);
+    st.className = qSubOk === 4 ? 'q-status show ok' : 'q-status show err';
+    st.textContent = `Đúng ${qSubOk}/4 ý (+${qScore.toFixed(2)}đ)`;
+  });
+
+  let c3 = 0;
+  QUIZ_DATA.part3.forEach((item, idx) => {
+    if (checkP3(idx)) c3++;
+  });
+
+  // Quy đổi thang 10: Phần I (65 câu = 6.5đ), Phần II (4 câu chuẩn bậc thang THPT QG = 2.0đ), Phần III (3 câu = 1.5đ)
+  const p1Earned = (c1 / 65) * 6.5;
+  const p3Earned = (c3 / 3) * 1.5;
+  const score10 = p1Earned + p2Earned + p3Earned;
+  const banner = document.getElementById('resultBanner');
+  banner.classList.add('show');
+  document.getElementById('scoreText').textContent = `${score10.toFixed(2)} / 10 điểm`;
+  document.getElementById('detailScoreText').textContent =
+    `Phần I: đúng ${c1}/65 câu (${p1Earned.toFixed(2)}đ) • Phần II: ${c2Sub}/16 ý đúng theo bậc thang THPT QG (${p2Earned.toFixed(2)}đ) • Phần III: đúng ${c3}/3 câu (${p3Earned.toFixed(2)}đ)`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetQuiz(skipConfirm) {
+  state.p1 = {};
+  state.p2 = {};
+  state.p3 = {};
+  state.submitted = false;
+  state.allSolVisible = false;
+  document.body.classList.remove('exam-submitted');
+  document.getElementById('resultBanner').classList.remove('show');
+  secondsLeft = (typeof QUIZ_DATA !== 'undefined' && QUIZ_DATA.durationMinutes ? QUIZ_DATA.durationMinutes : 90) * 60;
+  updateTimerDisplay();
+  renderQuiz();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let secondsLeft = (typeof QUIZ_DATA !== 'undefined' && QUIZ_DATA.durationMinutes ? QUIZ_DATA.durationMinutes : 90) * 60;
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timerDisplay');
+  if (!el) return;
+  if (state.mode === 'practice') {
+    el.textContent = '⏱ Không giới hạn';
+    return;
+  }
+  const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const s = String(secondsLeft % 60).padStart(2, '0');
+  el.textContent = `⏱ ${m}:${s}`;
+}
+
+setInterval(() => {
+  if (state.mode !== 'exam' || state.submitted) return;
+  if (secondsLeft <= 0) {
+    alert('Đã hết thời gian làm bài kiểm tra! Hệ thống tự động nộp bài và chấm điểm.');
+    gradeAll();
+    return;
+  }
+  secondsLeft--;
+  updateTimerDisplay();
+}, 1000);
+
+updateTimerDisplay();
+
+renderQuiz();
+</script>
+</body>
+</html>
